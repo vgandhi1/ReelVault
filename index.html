@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReelVault — Personal Video, Book & Podcast Knowledge Vault</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            vault: {
+              bg: '#090B10',
+              surface: '#11141D',
+              card: '#161A26',
+              border: '#23293A',
+              yt: '#FF0033',
+              indigo: '#6366F1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090B10;
+      color: #F1F5F9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23293A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .book-spine-shadow {
+      box-shadow: -6px 8px 20px rgba(0, 0, 0, 0.65), inset 2px 0 0 rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-[#090B10]/90 backdrop-blur-md border-b border-[#23293A] px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF0033] via-rose-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-rose-600/20">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div>
+        <span class="font-bold text-lg tracking-tight text-white">Reel<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF0033] to-indigo-400">Vault</span></span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button onclick="openBackupModal()" class="p-2.5 rounded-xl bg-[#161A26] border border-[#23293A] text-slate-300 hover:text-white transition" title="Backup, Restore & GitHub README">
+        <i data-lucide="database" class="w-4 h-4"></i>
+      </button>
+      <button onclick="openManualModal()" class="p-2.5 rounded-xl bg-[#161A26] border border-[#23293A] text-slate-300 hover:text-white transition" title="Add Item">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+      </button>
+      <button onclick="scrollToStudio()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#FF0033] to-rose-600 text-white text-xs font-semibold shadow-lg shadow-rose-600/20 flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Extract</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-[#11141D] border-r border-[#23293A] z-20">
+    <!-- Brand -->
+    <div class="p-6 pb-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF0033] via-rose-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-rose-600/25">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-xl tracking-tight text-white leading-none">Reel<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF0033] to-indigo-400">Vault</span></h1>
+          <p class="text-[11px] text-slate-400 mt-1 font-medium">Videos • Books • Podcasts</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Actions -->
+    <div class="px-4 py-2 space-y-2">
+      <button onclick="scrollToStudio()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#FF0033] to-rose-600 hover:from-rose-600 hover:to-[#FF0033] text-white font-semibold text-sm shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span id="sidebar-extract-label">Extract from Reel</span>
+      </button>
+      <button onclick="openManualModal()" class="w-full py-2.5 px-4 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-200 font-medium text-sm transition flex items-center justify-center gap-2">
+        <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-400"></i>
+        <span id="sidebar-add-label">Add YouTube Link</span>
+      </button>
+    </div>
+
+    <!-- Categories Navigation -->
+    <div class="flex-1 overflow-y-auto px-4 py-4">
+      <div class="flex items-center justify-between px-2 mb-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Knowledge Vaults</span>
+        <button onclick="openCategoryModal()" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1 transition">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> New
+        </button>
+      </div>
+      <nav id="desktop-category-list" class="space-y-1">
+        <!-- Populated dynamically via JS -->
+      </nav>
+    </div>
+
+    <!-- Vault Sync & Backup Footer -->
+    <div class="p-4 border-t border-[#23293A] bg-[#0D1017] space-y-3">
+      <button onclick="openBackupModal()" class="w-full py-2 px-3 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-300 hover:text-white text-xs font-medium transition flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <i data-lucide="hard-drive-download" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span>Backup / Restore / GitHub</span>
+        </span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+      </button>
+
+      <div>
+        <div class="flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="sync-status-text" class="text-slate-400 font-medium">Connecting vault...</span>
+          </div>
+          <span id="vault-total-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-[#161A26] text-slate-300 border border-[#23293A]">0</span>
+        </div>
+        <p id="user-id-display" class="text-[10px] font-mono text-slate-500 mt-1 truncate">Initializing session...</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 lg:pl-72 min-h-screen flex flex-col">
+    <!-- Top Separate Tabs for Videos, Books, Podcasts -->
+    <div class="sticky top-[61px] lg:top-0 z-20 bg-[#090B10]/90 backdrop-blur-md border-b border-[#23293A]">
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <nav id="top-media-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar" aria-label="Vault sections">
+          <!-- Populated dynamically -->
+        </nav>
+
+        <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+          <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-[#11141D] border border-[#23293A]" id="top-total-summary">0 total saved</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+      <!-- AI Extraction Studio Section -->
+      <section id="extraction-studio" class="rounded-2xl bg-[#11141D] border border-[#23293A] shadow-2xl overflow-hidden">
+        <!-- Studio Header -->
+        <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-[#161A26] via-[#141824] to-indigo-950/30 border-b border-[#23293A] flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+              <i data-lucide="wand-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-white">AI Reel & Media Extraction Studio</h2>
+                <span id="ai-mode-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Gemini + Smart Fallback</span>
+              </div>
+              <p id="studio-subtitle" class="text-xs text-slate-400">Drop a Reel video, bookshelf/screenshot photo, or caption — extract, map & categorize Videos, Books, or Podcasts.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="openApiKeyModal()" id="api-key-btn" class="px-3 py-2 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-300 text-xs font-medium transition flex items-center gap-1.5" title="Configure Gemini API Key for standalone hosting">
+              <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span id="api-key-btn-label" class="hidden sm:inline">API Key</span>
+            </button>
+            <button id="try-sample-btn" onclick="runSampleExtraction()" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+              <span id="try-sample-label">Try Sample Reel</span>
+            </button>
+            <button id="toggle-studio-btn" onclick="toggleStudioBody()" class="p-2 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-400 hover:text-white transition" title="Collapse/Expand Studio">
+              <i id="toggle-studio-icon" data-lucide="chevron-up" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio Body -->
+        <div id="studio-body" class="p-5 sm:p-6 space-y-5">
+          <!-- Input Mode Switcher + Target Media Type -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-[#090B10] border border-[#23293A] max-w-xl">
+              <button type="button" onclick="setStudioMode('video')" id="tab-video" class="studio-tab py-2 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition bg-[#161A26] text-white shadow">
+                <i data-lucide="video" class="w-4 h-4 text-[#FF0033]"></i>
+                <span>Reel Video</span>
+              </button>
+              <button type="button" onclick="setStudioMode('image')" id="tab-image" class="studio-tab py-2 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition text-slate-400 hover:text-slate-200">
+                <i data-lucide="image" class="w-4 h-4 text-indigo-400"></i>
+                <span>Photo / Shot</span>
+              </button>
+              <button type="button" onclick="setStudioMode('text')" id="tab-text" class="studio-tab py-2 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition text-slate-400 hover:text-slate-200">
+                <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
+                <span>Caption / Text</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400">Extract as:</span>
+              <select id="extract-target-select" class="rounded-xl bg-[#090B10] border border-[#23293A] text-xs font-medium text-slate-200 px-3 py-2 outline-none focus:border-indigo-500">
+                <option value="active">Match Active Tab</option>
+                <option value="auto">Auto-Detect (All Types)</option>
+                <option value="video">Videos</option>
+                <option value="book">Books</option>
+                <option value="podcast">Podcasts</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mode 1: Video Upload -->
+          <div id="panel-video" class="space-y-3">
+            <label for="video-file-input" id="video-dropzone" class="group relative flex flex-col items-center justify-center w-full min-h-[155px] rounded-2xl border-2 border-dashed border-[#23293A] hover:border-rose-500/60 bg-[#090B10]/70 hover:bg-[#161A26]/40 transition cursor-pointer p-6 text-center">
+              <input id="video-file-input" type="file" accept="video/mp4,video/quicktime,video/webm" class="hidden" onchange="handleFileSelect(event, 'video')" />
+              <div id="video-empty-state" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-[#FF0033] mb-3 group-hover:scale-105 transition">
+                  <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                </div>
+                <p class="text-sm font-semibold text-slate-200">Click to upload or drag & drop a Reel / BookTok video</p>
+                <p class="text-xs text-slate-500 mt-1">Supports .MP4, .MOV, .WEBM (up to 18MB for instant Gemini multimodal analysis)</p>
+              </div>
+              <div id="video-preview-state" class="hidden w-full max-w-md flex flex-col items-center gap-3">
+                <video id="video-preview-player" class="w-full max-h-48 rounded-xl border border-[#23293A] bg-black" controls></video>
+                <div class="flex items-center gap-2 text-xs text-slate-300">
+                  <span id="video-file-name" class="font-mono truncate max-w-[240px]">reel.mp4</span>
+                  <button type="button" onclick="clearMedia(event, 'video')" class="text-rose-400 hover:text-rose-300 underline">Remove</button>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Mode 2: Screenshot / Bookshelf Photo Upload -->
+          <div id="panel-image" class="hidden space-y-3">
+            <label for="image-file-input" id="image-dropzone" class="group relative flex flex-col items-center justify-center w-full min-h-[155px] rounded-2xl border-2 border-dashed border-[#23293A] hover:border-indigo-500/60 bg-[#090B10]/70 hover:bg-[#161A26]/40 transition cursor-pointer p-6 text-center">
+              <input id="image-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleFileSelect(event, 'image')" />
+              <div id="image-empty-state" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-3 group-hover:scale-105 transition">
+                  <i data-lucide="scan-text" class="w-6 h-6"></i>
+                </div>
+                <p class="text-sm font-semibold text-slate-200">Upload a Reel screenshot, podcast player shot, or physical bookshelf photo</p>
+                <p class="text-xs text-slate-500 mt-1">Extracts YouTube lists, book titles from shelves/Kindle, or podcast episodes (.PNG, .JPG, .WEBP)</p>
+              </div>
+              <div id="image-preview-state" class="hidden w-full max-w-md flex flex-col items-center gap-3">
+                <img id="image-preview-img" src="" alt="Screenshot Preview" class="max-h-52 rounded-xl border border-[#23293A] object-contain" />
+                <div class="flex items-center gap-2 text-xs text-slate-300">
+                  <span id="image-file-name" class="font-mono truncate max-w-[240px]">screenshot.png</span>
+                  <button type="button" onclick="clearMedia(event, 'image')" class="text-rose-400 hover:text-rose-300 underline">Remove</button>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Mode 3: Paste Caption / Transcript / List -->
+          <div id="panel-text" class="hidden space-y-2">
+            <textarea id="reel-text-input" rows="4" placeholder="Paste the Reel caption, BookTok reading list, podcast show notes, or video list here...&#10;Example:&#10;1. How to Focus to Change Your Life - Chris Bailey&#10;2. Deep Work by Cal Newport&#10;3. Huberman Lab: Controlling Your Dopamine - Andrew Huberman" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 p-4 text-sm text-slate-200 placeholder-slate-500 outline-none transition"></textarea>
+            <p class="text-[11px] text-slate-500">Works with Gemini AI or automatically via the built-in Smart Offline Text Parser if no API key is configured.</p>
+          </div>
+
+          <!-- Optional Context + Action Bar -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+            <div class="flex-1">
+              <input id="reel-context-input" type="text" placeholder="Optional note or source tag (e.g., 'IG Reel @deepworkdaily', 'Bookstore shelf')" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 outline-none transition" />
+            </div>
+            <button id="extract-submit-btn" onclick="handleExtractSubmit()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FF0033] via-rose-600 to-indigo-600 hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2 shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span id="extract-submit-label">Extract Videos</span>
+            </button>
+          </div>
+
+          <!-- AI Loading Progress Banner -->
+          <div id="extraction-loading" class="hidden rounded-xl bg-indigo-950/30 border border-indigo-500/30 p-4 flex items-center gap-4">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/20 flex items-center justify-center shrink-0">
+              <svg class="animate-spin h-5 w-5 text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p id="loading-step-title" class="text-sm font-semibold text-indigo-200">Analyzing content...</p>
+              <p id="loading-step-sub" class="text-xs text-indigo-300/70 truncate">Detecting titles, creators/authors, and fetching metadata</p>
+            </div>
+          </div>
+
+          <!-- Extracted Results Staging Tray -->
+          <div id="extraction-results-tray" class="hidden rounded-2xl bg-[#090B10] border border-indigo-500/40 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#23293A] pb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="extracted-count-label">Extracted 0 Items</span>
+                </h3>
+                <p class="text-xs text-slate-400">Review type (Video / Book / Podcast) and category below before saving into your vault.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="discardExtracted()" class="px-3 py-1.5 rounded-lg bg-[#161A26] hover:bg-[#1E2434] text-slate-400 hover:text-slate-200 text-xs font-medium transition">
+                  Discard
+                </button>
+                <button onclick="saveAllExtracted()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 transition">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  <span>Save All to Vault</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="extracted-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Horizontal Category Pills -->
+      <div class="lg:hidden space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Categories</span>
+          <button onclick="openCategoryModal()" class="text-xs text-indigo-400 font-medium flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Custom Category
+          </button>
+        </div>
+        <div id="mobile-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Library Header, Search & Filters -->
+      <section class="space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 id="active-category-heading" class="text-xl sm:text-2xl font-bold text-white tracking-tight">All Saved Videos</h2>
+              <span id="filtered-count-pill" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#161A26] text-slate-300 border border-[#23293A]">0</span>
+            </div>
+            <p id="active-category-subtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Curated YouTube videos extracted from your favorite Reels & shorts.</p>
+          </div>
+
+          <!-- Search & Status Filter Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative min-w-[240px] sm:min-w-[280px]">
+              <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="search-input" type="text" oninput="renderLibrary()" placeholder="Search titles, creators, authors, topics..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-[#11141D] border border-[#23293A] focus:border-indigo-500 text-xs sm:text-sm text-slate-200 placeholder-slate-500 outline-none transition" />
+            </div>
+
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-[#11141D] border border-[#23293A]">
+              <button onclick="setStatusFilter('all')" id="status-all" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#161A26] text-white transition">All</button>
+              <button onclick="setStatusFilter('todo')" id="status-todo" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition">To Watch</button>
+              <button onclick="setStatusFilter('in_progress')" id="status-in_progress" class="hidden status-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition">Reading</button>
+              <button onclick="setStatusFilter('done')" id="status-done" class="status-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-slate-200 transition">Watched</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media Cards Grid -->
+        <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Empty Library State -->
+        <div id="empty-library-state" class="hidden rounded-2xl bg-[#11141D] border border-[#23293A] p-12 text-center max-w-lg mx-auto">
+          <div class="w-14 h-14 rounded-2xl bg-[#161A26] border border-[#23293A] flex items-center justify-center text-slate-400 mx-auto mb-4">
+            <i data-lucide="bookmark-x" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">No items found in this view</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Try clearing your search filter, switching categories or media tabs, or extract new recommendations above.</p>
+          <button onclick="resetFilters()" class="mt-5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Modal: Embedded YouTube Video / Podcast Preview -->
+  <div id="player-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closePlayerModal()">
+    <div class="bg-[#11141D] border border-[#23293A] rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#161A26] border-b border-[#23293A] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="player-modal-category" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Category</span>
+            <span id="player-modal-channel" class="text-xs text-slate-400 truncate">Creator</span>
+          </div>
+          <h3 id="player-modal-title" class="text-sm sm:text-base font-bold text-white truncate mt-1">Title</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="player-modal-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#FF0033] hover:bg-rose-600 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <span id="player-modal-yt-label">Open YouTube</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+          <button onclick="closePlayerModal()" class="p-2 rounded-xl bg-[#090B10] border border-[#23293A] text-slate-400 hover:text-white transition" title="Close Player">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 16:9 Responsive Embed Container -->
+      <div id="player-embed-container" class="relative w-full aspect-video bg-black flex items-center justify-center">
+        <!-- Injected iframe or fallback -->
+      </div>
+
+      <div class="px-5 py-3.5 bg-[#0D1017] border-t border-[#23293A] flex flex-wrap items-center justify-between gap-3">
+        <p id="player-modal-summary" class="text-xs text-slate-300 flex-1 min-w-[220px]"></p>
+        <button id="player-modal-watch-btn" onclick="toggleCurrentModalItemDone()" class="px-3.5 py-1.5 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition shrink-0">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span id="player-modal-watch-label">Mark Watched</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Book Details & Open Library / Library Lookup -->
+  <div id="book-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeBookModal()">
+    <div class="bg-[#11141D] border border-[#23293A] rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#161A26] border-b border-[#23293A] flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Book Details & Open Library</span>
+        </span>
+        <button onclick="closeBookModal()" class="p-1.5 rounded-xl bg-[#090B10] border border-[#23293A] text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="book-modal-body" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Category -->
+  <div id="category-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#11141D] border border-[#23293A] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="folder-plus" class="w-5 h-5 text-indigo-400"></i>
+          <span>Create Custom Vault Category</span>
+        </h3>
+        <button onclick="closeCategoryModal()" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-400">Organize your saved videos, books, and podcasts into custom topics (e.g., "System Design", "Stoicism", "Fitness Science").</p>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1.5">Category Name</label>
+        <input id="new-category-input" type="text" maxlength="32" placeholder="e.g., Mental Models" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2.5 text-sm text-white outline-none" onkeydown="if(event.key==='Enter') createNewCategory()" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeCategoryModal()" class="px-4 py-2 rounded-xl bg-[#161A26] text-slate-300 text-xs font-medium hover:bg-[#1E2434] transition">Cancel</button>
+        <button onclick="createNewCategory()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">Create Category</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Manually Add Video / Book / Podcast -->
+  <div id="manual-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#11141D] border border-[#23293A] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-400"></i>
+          <span>Add Item to Vault</span>
+        </h3>
+        <button onclick="closeManualModal()" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Media Type Selector -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#090B10] border border-[#23293A]">
+        <button id="manual-type-video" type="button" onclick="setManualMediaType('video')" class="py-1.5 rounded-lg text-xs font-semibold bg-[#FF0033] text-white transition">Video</button>
+        <button id="manual-type-book" type="button" onclick="setManualMediaType('book')" class="py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Book</button>
+        <button id="manual-type-podcast" type="button" onclick="setManualMediaType('podcast')" class="py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Podcast</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label id="manual-title-label" class="block text-xs font-medium text-slate-300 mb-1">Video Title *</label>
+          <input id="manual-title" type="text" placeholder="e.g., How to Speak So That People Want to Listen" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2 text-sm text-white outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="manual-channel-label" class="block text-xs font-medium text-slate-300 mb-1">Creator / Channel</label>
+            <input id="manual-channel" type="text" placeholder="e.g., TED / Julian Treasure" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Category</label>
+            <select id="manual-category" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2 text-sm text-white outline-none">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+        <div id="manual-url-wrap">
+          <label id="manual-url-label" class="block text-xs font-medium text-slate-300 mb-1">YouTube URL or Video ID (Enables Thumbnail & Embed)</label>
+          <input id="manual-url" type="text" placeholder="https://www.youtube.com/watch?v=eIho2S0ZahI" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2 text-sm text-white outline-none font-mono" />
+        </div>
+        <div id="manual-book-isbn-wrap" class="hidden">
+          <label class="block text-xs font-medium text-slate-300 mb-1">ISBN (Optional — auto-fetches cover & info via Open Library)</label>
+          <input id="manual-isbn" type="text" placeholder="e.g., 9781455586691" class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-amber-500 px-3.5 py-2 text-sm text-white outline-none font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Key Takeaway / Why Save</label>
+          <textarea id="manual-summary" rows="2" placeholder="Brief summary of what you'll learn..." class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2 text-sm text-white outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeManualModal()" class="px-4 py-2 rounded-xl bg-[#161A26] text-slate-300 text-xs font-medium hover:bg-[#1E2434] transition">Cancel</button>
+        <button id="manual-save-btn" onclick="saveManualItem()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF0033] to-rose-600 text-white text-xs font-semibold shadow-lg shadow-rose-600/20 transition">Save to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Gemini API Key (For Standalone GitHub Pages Hosting) -->
+  <div id="apikey-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#11141D] border border-[#23293A] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>
+          <span>Gemini API Key (Standalone Mode)</span>
+        </h3>
+        <button onclick="closeApiKeyModal()" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">When hosting ReelVault on GitHub Pages, paste your free Google AI Studio Gemini API key below for video, bookshelf photo & screenshot extraction. Text extraction also works offline without a key.</p>
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1.5">Gemini API Key</label>
+        <input id="gemini-apikey-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl bg-[#090B10] border border-[#23293A] focus:border-indigo-500 px-3.5 py-2.5 text-sm text-white outline-none font-mono" onkeydown="if(event.key==='Enter') saveCustomApiKey()" />
+      </div>
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="clearCustomApiKey()" class="text-xs text-rose-400 hover:text-rose-300">Clear Saved Key</button>
+        <div class="flex gap-2">
+          <button onclick="closeApiKeyModal()" class="px-4 py-2 rounded-xl bg-[#161A26] text-slate-300 text-xs font-medium hover:bg-[#1E2434] transition">Cancel</button>
+          <button onclick="saveCustomApiKey()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">Save Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: JSON Backup, Restore, Reset & GitHub README -->
+  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#11141D] border border-[#23293A] rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-indigo-400"></i>
+          <span>Vault Data, Backup & GitHub Hosting</span>
+        </h3>
+        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Export / Import / Reset Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button onclick="exportVaultJson()" class="p-3.5 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-left space-y-1.5 transition">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </div>
+          <p class="text-xs font-bold text-white">Export JSON</p>
+          <p class="text-[11px] text-slate-400">Download full vault backup file</p>
+        </button>
+
+        <label class="p-3.5 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-left space-y-1.5 transition cursor-pointer">
+          <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" onchange="importVaultJson(event)" />
+          <div class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+          </div>
+          <p class="text-xs font-bold text-white">Restore JSON</p>
+          <p class="text-[11px] text-slate-400">Import from backup file</p>
+        </label>
+
+        <button onclick="toggleResetConfirm(true)" class="p-3.5 rounded-xl bg-[#161A26] hover:bg-rose-950/30 border border-[#23293A] hover:border-rose-500/40 text-left space-y-1.5 transition">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </div>
+          <p class="text-xs font-bold text-white">Reset Vault</p>
+          <p class="text-[11px] text-slate-400">Restore original starter pack</p>
+        </button>
+      </div>
+
+      <!-- Inline Reset Confirmation Box -->
+      <div id="reset-confirm-box" class="hidden rounded-xl bg-rose-950/30 border border-rose-500/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs text-rose-200">Replace your current library with the 24 starter videos, 10 starter books, and 6 starter podcasts?</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleResetConfirm(false)" class="px-3 py-1.5 rounded-lg bg-[#161A26] text-slate-300 text-xs font-medium">Cancel</button>
+          <button onclick="executeVaultReset()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Yes, Reset</button>
+        </div>
+      </div>
+
+      <!-- GitHub Pages README.md Generator -->
+      <div class="rounded-xl bg-[#090B10] border border-[#23293A] p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-white flex items-center gap-1.5">
+            <i data-lucide="github" class="w-4 h-4 text-slate-300"></i>
+            <span>GitHub Pages README.md</span>
+          </span>
+          <button onclick="copyReadmeToClipboard()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy README.md</span>
+          </button>
+        </div>
+        <textarea id="github-readme-text" readonly rows="6" class="w-full rounded-lg bg-[#11141D] border border-[#23293A] p-3 text-[11px] font-mono text-slate-300 outline-none resize-none"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. STATE, CATEGORIES, ORIGINAL 12 VIDEOS, STARTER BOOKS & PODCASTS
+    // =========================================================================
+    const LOCAL_STORAGE_ITEMS_KEY = 'reelvault_items_v3';
+    const LOCAL_STORAGE_LEGACY_VIDEOS_KEY = 'reelvault_videos_v2';
+    const LOCAL_STORAGE_CATS_KEY = 'reelvault_categories_v2';
+    const LOCAL_STORAGE_API_KEY = 'reelvault_gemini_api_key';
+
+    const DEFAULT_CATEGORIES = [
+      'Deep Focus',
+      'Motivational',
+      'Food & Diet',
+      'Clear Thinking',
+      'Public Speaking',
+      'Time & Systems'
+    ];
+
+    const CATEGORY_META = {
+      'Deep Focus': { icon: 'brain', color: 'text-indigo-400', badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30', gradient: 'from-indigo-600/30 via-blue-900/20 to-[#161A26]' },
+      'Motivational': { icon: 'flame', color: 'text-amber-400', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30', gradient: 'from-amber-600/30 via-orange-900/20 to-[#161A26]' },
+      'Food & Diet': { icon: 'salad', color: 'text-emerald-400', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', gradient: 'from-emerald-600/30 via-teal-900/20 to-[#161A26]' },
+      'Clear Thinking': { icon: 'lightbulb', color: 'text-purple-400', badge: 'bg-purple-500/15 text-purple-300 border-purple-500/30', gradient: 'from-purple-600/30 via-fuchsia-900/20 to-[#161A26]' },
+      'Public Speaking': { icon: 'mic', color: 'text-rose-400', badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30', gradient: 'from-rose-600/30 via-red-900/20 to-[#161A26]' },
+      'Time & Systems': { icon: 'clock', color: 'text-cyan-400', badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30', gradient: 'from-cyan-600/30 via-sky-900/20 to-[#161A26]' }
+    };
+
+    // Original 12 Curated YouTube Videos (preserved verbatim)
+    const STARTER_VIDEOS = [
+      // 1. Deep Focus
+      {
+        mediaType: "video",
+        youtubeId: "Hu4Yvq-g7_Y",
+        title: "How to Focus to Change Your Life",
+        channel: "Chris Bailey (TEDx)",
+        category: "Deep Focus",
+        summary: "Actionable science on taming hyper-stimulated brains, lowering dopamine overstimulation, and unlocking deep intentional focus.",
+        sourceReelTag: "Deep Focus 5-Video Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=Hu4Yvq-g7_Y",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 120000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "arj7oStGLkU",
+        title: "Inside the Mind of a Master Procrastinator",
+        channel: "Tim Urban (TED)",
+        category: "Deep Focus",
+        summary: "An unforgettable breakdown of the Instant Gratification Monkey, the Panic Monster, and overcoming long-term procrastination.",
+        sourceReelTag: "Anti-Procrastination Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=arj7oStGLkU",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 110000
+      },
+      // 2. Motivational
+      {
+        mediaType: "video",
+        youtubeId: "H14bBuluwB8",
+        title: "Grit: The Power of Passion and Perseverance",
+        channel: "Angela Lee Duckworth (TED)",
+        category: "Motivational",
+        summary: "Why long-term stamina, resilience, and growth mindset outperform raw talent when pursuing ambitious life goals.",
+        sourceReelTag: "Mindset & Grit Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=H14bBuluwB8",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 100000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "Lp7E973zozc",
+        title: "How to Stop Screwing Yourself Over (The 5-Second Rule)",
+        channel: "Mel Robbins (TEDxSF)",
+        category: "Motivational",
+        summary: "Interrupt hesitation and self-doubt in five seconds flat by moving from autopilot thinking into immediate physical action.",
+        sourceReelTag: "Morning Momentum Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=Lp7E973zozc",
+        watched: true,
+        status: "done",
+        createdAt: Date.now() - 90000
+      },
+      // 3. Food & Diet
+      {
+        mediaType: "video",
+        youtubeId: "Y8HIFRPU6pM",
+        title: "Why Dieting Doesn't Usually Work",
+        channel: "Sandra Aamodt (TED)",
+        category: "Food & Diet",
+        summary: "Neuroscientist explains how the brain regulates metabolic set points and why mindful eating beats crash dieting.",
+        sourceReelTag: "Nutrition Science Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=Y8HIFRPU6pM",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 80000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "5MuIMqhT8DM",
+        title: "Sleep Is Your Superpower (Metabolism & Recovery)",
+        channel: "Matt Walker (TED)",
+        category: "Food & Diet",
+        summary: "How quality sleep regulates hunger hormones (leptin & ghrelin), glucose metabolism, immune strength, and cognitive energy.",
+        sourceReelTag: "Longevity & Health Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=5MuIMqhT8DM",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 70000
+      },
+      // 4. Clear Thinking
+      {
+        mediaType: "video",
+        youtubeId: "qp0HIF3SfI4",
+        title: "How Great Leaders Inspire Action (The Golden Circle)",
+        channel: "Simon Sinek (TED)",
+        category: "Clear Thinking",
+        summary: "A simple mental model—Why, How, What—for clarifying your core purpose and structuring persuasive ideas.",
+        sourceReelTag: "Mental Models Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=qp0HIF3SfI4",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 60000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "8jPQjjsBbIc",
+        title: "How to Stay Calm When You Know You'll Be Stressed",
+        channel: "Daniel Levitin (TED)",
+        category: "Clear Thinking",
+        summary: "Use the 'pre-mortem' decision framework to anticipate failure points and think clearly under high-stakes pressure.",
+        sourceReelTag: "Decision Frameworks Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=8jPQjjsBbIc",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 50000
+      },
+      // 5. Public Speaking
+      {
+        mediaType: "video",
+        youtubeId: "eIho2S0ZahI",
+        title: "How to Speak So That People Want to Listen",
+        channel: "Julian Treasure (TED)",
+        category: "Public Speaking",
+        summary: "Master vocal register, timbre, prosody, and pace while avoiding the seven deadly habits of uninspiring speakers.",
+        sourceReelTag: "Elite Communication Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=eIho2S0ZahI",
+        watched: true,
+        status: "done",
+        createdAt: Date.now() - 40000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "Ks-_Mh1QhMc",
+        title: "Your Body Language May Shape Who You Are",
+        channel: "Amy Cuddy (TED)",
+        category: "Public Speaking",
+        summary: "How posture, non-verbal presence, and vocal confidence influence both audience perception and internal composure.",
+        sourceReelTag: "Stage Presence Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 30000
+      },
+      // 6. Time & Systems
+      {
+        mediaType: "video",
+        youtubeId: "75d_29QWELk",
+        title: "Change Your Life — One Tiny Step at a Time",
+        channel: "Kurzgesagt – In a Nutshell",
+        category: "Time & Systems",
+        summary: "The compounding physics of habit loops, friction design, and building sustainable daily routines without burnout.",
+        sourceReelTag: "Atomic Habits Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=75d_29QWELk",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 20000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "TQMbvJNRpLE",
+        title: "How to Achieve Your Most Ambitious Goals",
+        channel: "Stephen Duneier (TEDxTucson)",
+        category: "Time & Systems",
+        summary: "How breaking massive objectives into micro-decisions and systematic daily time blocks turns ordinary habits into mastery.",
+        sourceReelTag: "Systems Over Goals Reel",
+        youtubeUrl: "https://www.youtube.com/watch?v=TQMbvJNRpLE",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 10000
+      },
+      // Additional Curated Videos across all 6 vaults
+      {
+        mediaType: "video",
+        youtubeId: "p4ZfkezDTXQ",
+        title: "How to Enhance Focus and Improve Productivity | Dr. Cal Newport",
+        channel: "Huberman Lab",
+        category: "Deep Focus",
+        summary: "Neuroscience-backed protocols for eliminating cognitive context-switching and entering sustained deep work blocks.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=p4ZfkezDTXQ",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 125000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "f7V76Ky-_v8",
+        title: "Avoiding Distractions & Doing Deep Work | Dr. Cal Newport & Dr. Andrew Huberman",
+        channel: "Huberman Lab Clips",
+        category: "Deep Focus",
+        summary: "How low-friction digital distractions fragment attention residue and practical rules to reclaim daily focus.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=f7V76Ky-_v8",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 115000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "23Xqu0jXlfs",
+        title: "Study Less Study Smart: A 6-Minute Summary of Marty Lobdell's Lecture",
+        channel: "Thomas Frank",
+        category: "Deep Focus",
+        summary: "Active recall, 25–30 minute focused sprints, and concept-first learning techniques that beat passive rereading.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=23Xqu0jXlfs",
+        watched: true,
+        status: "done",
+        createdAt: Date.now() - 105000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "bdsc3Spm6Sw",
+        title: "Best Ways to Build Better Habits & Break Bad Ones | James Clear",
+        channel: "Huberman Lab",
+        category: "Motivational",
+        summary: "Identity-based habit formation, friction design, and compounding 1% daily improvements.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=bdsc3Spm6Sw",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 95000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "jR05rLoYG_4",
+        title: "How to Build Optimal Habits with James Clear",
+        channel: "MasterClass",
+        category: "Motivational",
+        summary: "The four laws of behavior change—cue, craving, response, and reward—applied to long-term momentum.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=jR05rLoYG_4",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 85000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "hMmUc8NpC7k",
+        title: "5 \"Superfoods\" I Recently Added To My Diet (Science Explained)",
+        channel: "Jeff Nippard",
+        category: "Food & Diet",
+        summary: "Evidence-based breakdown of nutrient-dense whole foods backed by clinical nutrition research.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=hMmUc8NpC7k",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 75000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "_6kFqrHjtqQ",
+        title: "Science Explained: Evidence-Based Nutrition & Metabolism",
+        channel: "Natacha Océane",
+        category: "Food & Diet",
+        summary: "Clear, peer-reviewed breakdown of energy balance, satiety, and sustainable daily eating habits.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=_6kFqrHjtqQ",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 65000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "EDO3iM1onWI",
+        title: "The Power of Mental Models for Clearer Thinking | James Chavez",
+        channel: "TEDx Talks",
+        category: "Clear Thinking",
+        summary: "How structured mental models cut through cognitive noise and improve everyday judgment.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=EDO3iM1onWI",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 55000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "YP9VQq23xMU",
+        title: "What Are Mental Models? | Shane Parrish",
+        channel: "Farnam Street",
+        category: "Clear Thinking",
+        summary: "First-principles frameworks from the author of Clear Thinking for making high-leverage decisions.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/shorts/YP9VQq23xMU",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 45000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "-FOCpMAww28",
+        title: "TED's Secret to Great Public Speaking | Chris Anderson",
+        channel: "TED",
+        category: "Public Speaking",
+        summary: "How to focus on one core throughline idea and build it inside your audience's mind.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=-FOCpMAww28",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 35000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "RnbesddZg7U",
+        title: "How to Speak So That People Want to Listen | Julian Treasure",
+        channel: "Thinking Digital",
+        category: "Public Speaking",
+        summary: "Vocal toolbox fundamentals—register, timbre, prosody, pace, and avoiding the seven deadly sins of speaking.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=RnbesddZg7U",
+        watched: true,
+        status: "done",
+        createdAt: Date.now() - 25000
+      },
+      {
+        mediaType: "video",
+        youtubeId: "T4dser6ssp0",
+        title: "Maximize Productivity With These Time Management Tools | Dr. Cal Newport",
+        channel: "Huberman Lab Clips",
+        category: "Time & Systems",
+        summary: "Time-block planning, capture systems, and shutdown rituals to end daily mental clutter.",
+        sourceReelTag: "Curated Online Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=T4dser6ssp0",
+        watched: false,
+        status: "todo",
+        createdAt: Date.now() - 15000
+      }
+    ];
+
+    // Curated Starter Books (Open Library covers & metadata auto-resolved)
+    const STARTER_BOOKS = [
+      {
+        mediaType: "book",
+        title: "Deep Work",
+        channel: "Cal Newport",
+        category: "Deep Focus",
+        summary: "Rules for focused success in a distracted world: cultivating distraction-free concentration to produce elite work.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 9500
+      },
+      {
+        mediaType: "book",
+        title: "Stolen Focus",
+        channel: "Johann Hari",
+        category: "Deep Focus",
+        summary: "Investigates why modern attention is collapsing and the systemic & personal shifts needed to reclaim deep focus.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 9000
+      },
+      {
+        mediaType: "book",
+        title: "Clear Thinking",
+        channel: "Shane Parrish",
+        category: "Clear Thinking",
+        summary: "Turning ordinary moments into extraordinary results by mastering default reactions and decision frameworks.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "in_progress",
+        watched: false,
+        createdAt: Date.now() - 8500
+      },
+      {
+        mediaType: "book",
+        title: "Thinking in Bets",
+        channel: "Annie Duke",
+        category: "Clear Thinking",
+        summary: "Separating decision quality from luck so you make smarter choices under uncertainty.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 8000
+      },
+      {
+        mediaType: "book",
+        title: "Atomic Habits",
+        channel: "James Clear",
+        category: "Motivational",
+        summary: "Tiny behavioral changes and environment design that compound into remarkable long-term outcomes.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "done",
+        watched: true,
+        createdAt: Date.now() - 7500
+      },
+      {
+        mediaType: "book",
+        title: "The Psychology of Money",
+        channel: "Morgan Housel",
+        category: "Motivational",
+        summary: "Timeless lessons on wealth, greed, patience, and how behavior matters far more than spreadsheet math.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 7000
+      },
+      {
+        mediaType: "book",
+        title: "Never Split the Difference",
+        channel: "Chris Voss",
+        category: "Public Speaking",
+        summary: "Former FBI hostage negotiator tactics—tactical empathy, mirroring, and calibrated questions—for everyday persuasion.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 6500
+      },
+      {
+        mediaType: "book",
+        title: "Supercommunicators",
+        channel: "Charles Duhigg",
+        category: "Public Speaking",
+        summary: "How to recognize practical, emotional, and social conversations and unlock deeper human connection.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 6000
+      },
+      {
+        mediaType: "book",
+        title: "Outlive",
+        channel: "Peter Attia",
+        category: "Food & Diet",
+        summary: "The science and art of longevity: proactive Medicine 3.0 strategies for metabolic, cardiovascular, and cognitive healthspan.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 5500
+      },
+      {
+        mediaType: "book",
+        title: "Why We Sleep",
+        channel: "Matthew Walker",
+        category: "Food & Diet",
+        summary: "Unlocking the power of sleep and dreams for memory consolidation, emotional regulation, and physical recovery.",
+        sourceReelTag: "BookTok Starter Pick",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 5000
+      }
+    ];
+
+    // Curated Starter Podcasts
+    const STARTER_PODCASTS = [
+      {
+        mediaType: "podcast",
+        youtubeId: "p4ZfkezDTXQ",
+        title: "How to Enhance Focus & Productivity — Dr. Cal Newport",
+        channel: "Huberman Lab",
+        category: "Deep Focus",
+        summary: "Deep-dive podcast conversation on neuroscience protocols for attention residue, deliberate rest, and deep work.",
+        sourceReelTag: "Focus Podcast Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=p4ZfkezDTXQ",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 4500
+      },
+      {
+        mediaType: "podcast",
+        youtubeId: "bdsc3Spm6Sw",
+        title: "The Science of Making & Breaking Habits — James Clear",
+        channel: "Huberman Lab",
+        category: "Motivational",
+        summary: "Actionable episode covering identity shifts, habit loops, dopamine timing, and overcoming friction.",
+        sourceReelTag: "Habits Podcast Pick",
+        youtubeUrl: "https://www.youtube.com/watch?v=bdsc3Spm6Sw",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 4000
+      },
+      {
+        mediaType: "podcast",
+        title: "Clear Thinking: Turning Ordinary Moments Into Extraordinary Results",
+        channel: "The Knowledge Project (Shane Parrish)",
+        category: "Clear Thinking",
+        summary: "Mental models for pausing before reacting, spotting blind spots, and making high-leverage decisions.",
+        sourceReelTag: "Mental Models Podcast",
+        youtubeUrl: "https://www.youtube.com/results?search_query=Shane+Parrish+Clear+Thinking+Knowledge+Project",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 3500
+      },
+      {
+        mediaType: "podcast",
+        title: "Think Fast, Talk Smart: Speaking Under Pressure",
+        channel: "Stanford GSB — Matt Abrahams",
+        category: "Public Speaking",
+        summary: "Practical frameworks for spontaneous speaking, managing anxiety, and structuring crisp answers in meetings.",
+        sourceReelTag: "Communication Podcast",
+        youtubeUrl: "https://www.youtube.com/results?search_query=Think+Fast+Talk+Smart+Matt+Abrahams+Stanford",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 3000
+      },
+      {
+        mediaType: "podcast",
+        title: "Metabolic Health, Protein & Longevity Protocols",
+        channel: "The Drive (Dr. Peter Attia)",
+        category: "Food & Diet",
+        summary: "Evidence-based clinical breakdown of nutrition, muscle preservation, Zone 2 training, and metabolic healthspan.",
+        sourceReelTag: "Longevity Podcast",
+        youtubeUrl: "https://www.youtube.com/results?search_query=Peter+Attia+The+Drive+Protein+Longevity",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 2500
+      },
+      {
+        mediaType: "podcast",
+        youtubeId: "T4dser6ssp0",
+        title: "Time-Block Planning & Ending Mental Clutter",
+        channel: "Deep Questions (Cal Newport)",
+        category: "Time & Systems",
+        summary: "How to replace reactive to-do lists with daily time-block schedules, capture rules, and strict shutdown rituals.",
+        sourceReelTag: "Systems Podcast",
+        youtubeUrl: "https://www.youtube.com/watch?v=T4dser6ssp0",
+        status: "todo",
+        watched: false,
+        createdAt: Date.now() - 2000
+      }
+    ];
+
+    const GITHUB_README_CONTENT = `# ReelVault — Personal Video, Book & Podcast Knowledge Vault
+
+Turn short-form Reels ("Watch these 5 videos", BookTok reading lists, bookshelf photos, or podcast clips) into an organized, searchable personal knowledge library.
+
+## Features
+- **Dedicated Top Tabs**: Separate views for **Videos**, **Books**, **Podcasts**, and **All**, keeping your curated video list intact alongside books and podcasts.
+- **AI Extraction Studio**: Upload a Reel video (\`.mp4\`/\`.mov\`), screenshot or physical bookshelf photo (\`.png\`/\`.jpg\`), or paste text/show notes to extract, classify, and save recommendations.
+- **Automatic Book Metadata (Open Library)**: Fetches high-resolution book covers, ISBNs, publish years, page counts, and one-click links to Open Library, Goodreads, WorldCat, and Amazon Books—no extra API key required.
+- **Podcast & Video Playback**: Watch linked YouTube videos/podcasts directly in the dark-mode theater modal or jump out to Spotify, Apple Podcasts, and YouTube.
+- **Zero-Backend Persistence**: Saves automatically to browser \`localStorage\` (or Firebase when configured) with JSON Backup, Restore, and Reset controls.
+
+## Hosting on GitHub Pages
+1. Create a public or private repository on GitHub and upload \`index.html\` (and this \`README.md\`).
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select \`main\` / \`/(root)\`, and click **Save**.
+4. *(Optional)* Click **API Key** in the app header and paste a free [Google AI Studio](https://aistudio.google.com/) Gemini API key to enable multimodal video and photo scanning.`;
+
+    let appState = {
+      user: null,
+      userId: null,
+      videos: [], // unified items array (videos, books, podcasts)
+      customCategories: [],
+      activeMediaTab: 'video', // 'video' | 'book' | 'podcast' | 'all'
+      activeCategory: 'All',
+      statusFilter: 'all', // 'all' | 'todo' | 'in_progress' | 'done'
+      studioMode: 'video', // 'video' | 'image' | 'text'
+      uploadedMedia: {
+        video: null,
+        image: null
+      },
+      extractedDrafts: [],
+      studioExpanded: true,
+      activeModalVideoId: null,
+      manualMediaType: 'video'
+    };
+
+    // =========================================================================
+    // 2. HELPERS (URLS, NORMALIZATION, OPEN LIBRARY)
+    // =========================================================================
+    function extractYouTubeId(input) {
+      if (!input) return null;
+      const trimmed = String(input).trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /[?&]v=([a-zA-Z0-9_-]{11})/
+      ];
+      for (const regex of patterns) {
+        const match = trimmed.match(regex);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    function safeExternalUrl(url) {
+      if (!url) return '#';
+      try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return parsed.href;
+      } catch (e) {}
+      return '#';
+    }
+
+    function normalizeCategoryName(cat) {
+      if (!cat) return 'Deep Focus';
+      if (cat === 'Articulate Thoughts') return 'Clear Thinking';
+      return cat;
+    }
+
+    function buildBookLinks(item) {
+      const q = encodeURIComponent(`${item.title || ''} ${item.channel || ''}`.trim());
+      return {
+        openLibrary: item.openLibraryKey
+          ? `https://openlibrary.org${item.openLibraryKey}`
+          : `https://openlibrary.org/search?q=${q}`,
+        goodreads: `https://www.goodreads.com/search?q=${q}`,
+        worldcat: `https://search.worldcat.org/search?q=${q}`,
+        amazon: `https://www.amazon.com/s?k=${q}&i=stripbooks`
+      };
+    }
+
+    function buildPodcastLinks(item) {
+      const q = encodeURIComponent(`${item.title || ''} ${item.channel || ''}`.trim());
+      return {
+        spotify: `https://open.spotify.com/search/${q}`,
+        apple: `https://podcasts.apple.com/search?term=${q}`,
+        youtube: item.youtubeUrl && item.youtubeUrl !== '#'
+          ? safeExternalUrl(item.youtubeUrl)
+          : `https://www.youtube.com/results?search_query=${q}`
+      };
+    }
+
+    function normalizeItem(raw, fallbackType = 'video') {
+      const mediaType = ['video', 'book', 'podcast'].includes(raw.mediaType)
+        ? raw.mediaType
+        : fallbackType;
+      const ytId = raw.youtubeId || extractYouTubeId(raw.youtubeUrl);
+      const channel = raw.channel || raw.creator || raw.author || (mediaType === 'book' ? 'Unknown Author' : 'YouTube Creator');
+      let status = raw.status;
+      if (!status) {
+        status = raw.watched ? 'done' : 'todo';
+      }
+      if (mediaType !== 'book' && status === 'in_progress') status = 'todo';
+
+      const youtubeUrl = raw.youtubeUrl || (
+        ytId
+          ? `https://www.youtube.com/watch?v=${ytId}`
+          : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${raw.title || ''} ${channel}`)}`
+      );
+
+      return {
+        ...raw,
+        mediaType,
+        youtubeId: ytId || null,
+        title: raw.title || 'Untitled',
+        channel,
+        category: normalizeCategoryName(raw.category),
+        summary: raw.summary || '',
+        sourceReelTag: raw.sourceReelTag || 'Saved',
+        youtubeUrl,
+        status,
+        watched: status === 'done' || Boolean(raw.watched),
+        createdAt: raw.createdAt || Date.now(),
+        ...(mediaType === 'book' ? {
+          coverUrl: raw.coverUrl || null,
+          openLibraryKey: raw.openLibraryKey || null,
+          isbn: raw.isbn || null,
+          publishYear: raw.publishYear || null,
+          pageCount: raw.pageCount || null,
+          rating: raw.rating || null,
+          olChecked: Boolean(raw.olChecked)
+        } : {})
+      };
+    }
+
+    async function lookupOpenLibraryBook(title, author = '', isbn = '') {
+      try {
+        let url = '';
+        if (isbn) {
+          url = `https://openlibrary.org/search.json?isbn=${encodeURIComponent(isbn.replace(/[^0-9Xx]/g, ''))}&limit=1`;
+        } else {
+          const params = new URLSearchParams({ title: title || '', limit: '1' });
+          if (author && author !== 'Unknown Author') params.set('author', author);
+          url = `https://openlibrary.org/search.json?${params.toString()}`;
+        }
+
+        let res = await fetch(url);
+        let data = res.ok ? await res.json() : null;
+        let doc = data?.docs?.[0];
+
+        if (!doc && !isbn && (title || author)) {
+          const fallbackRes = await fetch(
+            `https://openlibrary.org/search.json?q=${encodeURIComponent(`${title} ${author}`.trim())}&limit=1`
+          );
+          const fallbackData = fallbackRes.ok ? await fallbackRes.json() : null;
+          doc = fallbackData?.docs?.[0];
+        }
+
+        if (!doc) return { olChecked: true };
+
+        return {
+          olChecked: true,
+          coverUrl: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg` : null,
+          openLibraryKey: doc.key || null,
+          isbn: Array.isArray(doc.isbn) && doc.isbn.length > 0 ? doc.isbn[0] : (isbn || null),
+          publishYear: doc.first_publish_year || null,
+          pageCount: doc.number_of_pages_median || null,
+          rating: typeof doc.ratings_average === 'number' ? Number(doc.ratings_average.toFixed(1)) : null,
+          resolvedAuthor: Array.isArray(doc.author_name) && doc.author_name.length > 0 ? doc.author_name[0] : null
+        };
+      } catch (e) {
+        return { olChecked: true };
+      }
+    }
+
+    async function enrichMissingBookCovers() {
+      const toEnrich = appState.videos.filter(it => it.mediaType === 'book' && !it.coverUrl && !it.olChecked);
+      if (toEnrich.length === 0) return;
+
+      for (let i = 0; i < toEnrich.length; i += 3) {
+        const chunk = toEnrich.slice(i, i + 3);
+        const results = await Promise.all(
+          chunk.map(b => lookupOpenLibraryBook(b.title, b.channel, b.isbn))
+        );
+        let changed = false;
+        for (let idx = 0; idx < chunk.length; idx++) {
+          const book = chunk[idx];
+          const meta = results[idx];
+          if (!meta) continue;
+          const target = appState.videos.find(x => x.id === book.id);
+          if (target) {
+            target.olChecked = true;
+            if (meta.coverUrl) target.coverUrl = meta.coverUrl;
+            if (meta.openLibraryKey) target.openLibraryKey = meta.openLibraryKey;
+            if (meta.isbn && !target.isbn) target.isbn = meta.isbn;
+            if (meta.publishYear && !target.publishYear) target.publishYear = meta.publishYear;
+            if (meta.pageCount && !target.pageCount) target.pageCount = meta.pageCount;
+            if (meta.rating && !target.rating) target.rating = meta.rating;
+            changed = true;
+            if (db && appState.user && !target.id.startsWith('local-')) {
+              updateDoc(doc(db, 'artifacts', appId, 'users', appState.userId, 'videos', target.id), {
+                olChecked: true,
+                coverUrl: target.coverUrl || null,
+                openLibraryKey: target.openLibraryKey || null,
+                isbn: target.isbn || null,
+                publishYear: target.publishYear || null,
+                pageCount: target.pageCount || null,
+                rating: target.rating || null
+              }).catch(() => {});
+            }
+          }
+        }
+        if (changed) {
+          saveToLocalStorage();
+          renderLibrary();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. FIREBASE INITIALIZATION & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'reelvault-default-app';
+    let db = null;
+    let auth = null;
+
+    function getFullStarterItems() {
+      return [...STARTER_VIDEOS, ...STARTER_BOOKS, ...STARTER_PODCASTS].map((item, idx) => ({
+        id: `local-seed-${idx}`,
+        ...normalizeItem(item, item.mediaType)
+      }));
+    }
+
+    async function initStorage() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          throw new Error("Standalone mode");
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          if (!user) return;
+          appState.user = user;
+          appState.userId = user.uid;
+
+          updateSyncUI(true, user.uid);
+          await seedStarterItemsIfEmpty(user.uid);
+          subscribeToUserCollections(user.uid);
+        });
+      } catch (err) {
+        updateSyncUI(false, "Browser LocalStorage");
+        loadFromLocalStorage();
+        renderAll();
+        enrichMissingBookCovers();
+      }
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const savedItemsRaw = localStorage.getItem(LOCAL_STORAGE_ITEMS_KEY);
+        const savedLegacyVideosRaw = localStorage.getItem(LOCAL_STORAGE_LEGACY_VIDEOS_KEY);
+        const savedCatsRaw = localStorage.getItem(LOCAL_STORAGE_CATS_KEY);
+
+        if (savedItemsRaw) {
+          const parsed = JSON.parse(savedItemsRaw);
+          appState.videos = parsed.map(v => normalizeItem(v, v.mediaType || 'video'));
+          if (!localStorage.getItem('reelvault_merged_videos_v4')) {
+            const existingIds = new Set(
+              appState.videos.filter(v => v.mediaType === 'video' && v.youtubeId).map(v => v.youtubeId)
+            );
+            const missingStarterVideos = STARTER_VIDEOS
+              .filter(v => !existingIds.has(v.youtubeId))
+              .map((v, idx) => ({ id: `local-seed-v4-${idx}`, ...normalizeItem(v, 'video') }));
+            if (missingStarterVideos.length > 0) {
+              appState.videos = [...appState.videos, ...missingStarterVideos];
+              saveToLocalStorage();
+            }
+            localStorage.setItem('reelvault_merged_videos_v4', '1');
+          }
+        } else if (savedLegacyVideosRaw) {
+          const legacyVideos = JSON.parse(savedLegacyVideosRaw).map(v => normalizeItem(v, 'video'));
+          const starterBooks = STARTER_BOOKS.map((b, i) => ({ id: `local-book-${i}`, ...normalizeItem(b, 'book') }));
+          const starterPodcasts = STARTER_PODCASTS.map((p, i) => ({ id: `local-pod-${i}`, ...normalizeItem(p, 'podcast') }));
+          appState.videos = [...legacyVideos, ...starterBooks, ...starterPodcasts];
+          saveToLocalStorage();
+        } else {
+          appState.videos = getFullStarterItems();
+          saveToLocalStorage();
+        }
+
+        if (savedCatsRaw) {
+          appState.customCategories = JSON.parse(savedCatsRaw);
+        }
+      } catch (e) {
+        console.error("LocalStorage load error:", e);
+        appState.videos = getFullStarterItems();
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(appState.videos));
+        localStorage.setItem(LOCAL_STORAGE_CATS_KEY, JSON.stringify(appState.customCategories));
+      } catch (e) {
+        console.error("LocalStorage save error:", e);
+      }
+    }
+
+    function updateSyncUI(connected, uid) {
+      const dot = document.getElementById('sync-dot');
+      const statusText = document.getElementById('sync-status-text');
+      const idDisplay = document.getElementById('user-id-display');
+      if (connected) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        statusText.textContent = "Cloud Vault Synced";
+        statusText.className = "text-emerald-400 font-medium";
+        idDisplay.textContent = `Vault ID: ${uid}`;
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-indigo-400";
+        statusText.textContent = "Local Browser Vault";
+        statusText.className = "text-indigo-400 font-medium";
+        idDisplay.textContent = "GitHub-ready localStorage mode";
+      }
+    }
+
+    async function seedStarterItemsIfEmpty(userId) {
+      if (!db || !appState.user) return;
+      try {
+        const seededFlagRef = doc(db, 'artifacts', appId, 'users', userId, 'meta', 'onboarding_v3');
+        const videosCol = collection(db, 'artifacts', appId, 'users', userId, 'videos');
+        const snap = await getDocs(videosCol);
+        if (snap.empty) {
+          for (const item of [...STARTER_VIDEOS, ...STARTER_BOOKS, ...STARTER_PODCASTS]) {
+            await addDoc(videosCol, normalizeItem(item, item.mediaType));
+          }
+          await setDoc(seededFlagRef, { seeded: true, seededAt: Date.now() });
+        }
+      } catch (e) {
+        console.error("Error seeding starter items:", e);
+      }
+    }
+
+    function subscribeToUserCollections(userId) {
+      if (!db || !appState.user) return;
+
+      const videosCol = collection(db, 'artifacts', appId, 'users', userId, 'videos');
+      onSnapshot(
+        videosCol,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            list.push({
+              id: docSnap.id,
+              ...normalizeItem(data, data.mediaType || 'video')
+            });
+          });
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          appState.videos = list;
+          renderAll();
+          enrichMissingBookCovers();
+        },
+        (error) => {
+          console.error("Items listener error:", error);
+        }
+      );
+
+      const catsCol = collection(db, 'artifacts', appId, 'users', userId, 'categories');
+      onSnapshot(
+        catsCol,
+        (snapshot) => {
+          const cats = [];
+          snapshot.forEach((docSnap) => {
+            cats.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          cats.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          appState.customCategories = cats;
+          renderAll();
+        },
+        (error) => {
+          console.error("Categories listener error:", error);
+        }
+      );
+    }
+
+    // =========================================================================
+    // 4. GEMINI MULTIMODAL AI EXTRACTION + SMART OFFLINE TEXT PARSER FALLBACK
+    // =========================================================================
+    function getEffectiveGeminiApiKey() {
+      const runtimeKey = "";
+      if (runtimeKey) return runtimeKey;
+      try {
+        return localStorage.getItem(LOCAL_STORAGE_API_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function updateApiKeyIndicator() {
+      const btnLabel = document.getElementById('api-key-btn-label');
+      if (!btnLabel) return;
+      const hasCustomKey = Boolean(localStorage.getItem(LOCAL_STORAGE_API_KEY));
+      btnLabel.textContent = hasCustomKey ? "API Key Saved" : "API Key";
+    }
+
+    async function callGeminiWithBackoff(payload, maxRetries = 3) {
+      const apiKey = getEffectiveGeminiApiKey();
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawText) {
+            throw new Error("Empty model response");
+          }
+          return JSON.parse(rawText);
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise((res) => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    function classifyTopicLocally(text) {
+      const lower = text.toLowerCase();
+      if (/focus|dopamine|procrastinat|attention|deep work|distract|study|concentrat/.test(lower)) return 'Deep Focus';
+      if (/motivat|grit|discipline|mindset|hard work|inspire|goggins|success|habit|money|wealth/.test(lower)) return 'Motivational';
+      if (/food|diet|nutrition|protein|sleep|fasting|health|calorie|sugar|gut|outlive|longevity/.test(lower)) return 'Food & Diet';
+      if (/speak|voice|charisma|presentation|body language|stage|vocal|audience|negotiat|supercommunicator/.test(lower)) return 'Public Speaking';
+      if (/time|system|routine|schedule|goal|atomic|productiv|weeks/.test(lower)) return 'Time & Systems';
+      if (/think|mental model|clarity|decision|communicat|leader|logic|stoic|bets/.test(lower)) return 'Clear Thinking';
+      return 'Deep Focus';
+    }
+
+    function getEffectiveExtractMode() {
+      const sel = document.getElementById('extract-target-select')?.value || 'active';
+      if (sel === 'active') {
+        return appState.activeMediaTab === 'all' ? 'auto' : appState.activeMediaTab;
+      }
+      return sel;
+    }
+
+    function smartOfflineTextExtract(rawText, contextNote, targetMode = 'auto') {
+      const lines = rawText
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      const items = [];
+      const listLineRegex = /^(?:\d+[\.\)\-:]|[\-\*\•])\s*(.+)$/;
+
+      for (const line of lines) {
+        const match = line.match(listLineRegex);
+        const urlId = extractYouTubeId(line);
+        if (!match && !urlId && lines.length > 2) continue;
+
+        let content = match ? match[1] : line;
+        const lowerLine = content.toLowerCase();
+
+        let explicitCat = null;
+        const catParen = content.match(/\(([^)]+)\)\s*$/);
+        if (catParen) {
+          const candidate = catParen[1].trim();
+          if (getAllCategoryNames().some(c => c.toLowerCase() === candidate.toLowerCase())) {
+            explicitCat = getAllCategoryNames().find(c => c.toLowerCase() === candidate.toLowerCase());
+            content = content.replace(/\(([^)]+)\)\s*$/, '').trim();
+          }
+        }
+
+        let mediaType = 'video';
+        if (targetMode !== 'auto') {
+          mediaType = targetMode;
+        } else if (/podcast|episode|spotify|apple podcasts|huberman lab|tim ferriss/i.test(lowerLine)) {
+          mediaType = 'podcast';
+        } else if (/\(book\)|book:|isbn|kindle|\sby\s/i.test(lowerLine) && !urlId && !/youtube|tedx|ted\b/i.test(lowerLine)) {
+          mediaType = 'book';
+        }
+
+        content = content.replace(/\((book|video|podcast)\)/ig, '').trim();
+
+        let title = content;
+        let channel = mediaType === 'book' ? "Unknown Author" : (mediaType === 'podcast' ? "Podcast Show" : "YouTube Creator");
+        const byMatch = content.match(/^["“]?(.+?)["”]?\s+(?:by|—|–|-|\|)\s+(.+)$/i);
+        if (byMatch) {
+          title = byMatch[1].replace(/^["“]|["”]$/g, '').trim();
+          channel = byMatch[2].trim();
+        } else {
+          title = content.replace(/^["“]|["”]$/g, '').trim();
+        }
+
+        if (title.length < 4) continue;
+
+        const category = explicitCat || classifyTopicLocally(`${title} ${channel} ${contextNote}`);
+        items.push({
+          mediaType,
+          title,
+          channel,
+          category,
+          summary: `Extracted from pasted text${contextNote ? ` (${contextNote})` : ''}.`,
+          sourceReelTag: contextNote || "Offline Text Extract",
+          youtubeId: urlId || null
+        });
+      }
+
+      return items;
+    }
+
+    function getAllCategoryNames() {
+      const customNames = appState.customCategories.map(c => c.name);
+      return [...new Set([...DEFAULT_CATEGORIES, ...customNames])];
+    }
+
+    window.handleExtractSubmit = async function () {
+      const mode = appState.studioMode;
+      const targetMode = getEffectiveExtractMode();
+      const contextNote = document.getElementById('reel-context-input').value.trim();
+      const parts = [];
+
+      const availableCats = getAllCategoryNames();
+      const typeDirective = targetMode === 'auto'
+        ? `Determine whether each recommendation is a "video" (YouTube video/talk), "book" (book/reading list/bookshelf photo), or "podcast" (podcast episode/show).`
+        : `Set "mediaType" to "${targetMode}" for every extracted item.`;
+
+      const systemPrompt = `You are ReelVault AI, an expert curator that extracts recommended YouTube videos, books, and podcasts from short-form Reels, BookToks, bookshelf photos, screenshots, or notes.
+Analyze the provided input and extract EVERY recommended item mentioned or shown.
+${typeDirective}
+For each item:
+- Set "mediaType" to "video", "book", or "podcast".
+- Identify the exact or cleanest title.
+- Identify the creator, channel, author, or podcast show name (write "Recommended Creator" if unknown).
+- Classify it into one of these existing categories if it fits: ${availableCats.join(', ')}. If none fit well, suggest a crisp, 2-word custom category name.
+- Write a sharp, 1-2 sentence key takeaway explaining why this item is worth checking out.
+- Create a short sourceReelTag summarizing the source (e.g., "${contextNote || 'Extracted Recommendation'}").`;
+
+      let rawTextForFallback = "";
+
+      if (mode === 'video') {
+        const vid = appState.uploadedMedia.video;
+        if (!vid) {
+          showToast("Please upload a Reel video file (.mp4/.mov) first.", "warning");
+          return;
+        }
+        parts.push({
+          text: `Analyze this video (audio + on-screen text) and extract all recommended items. ${contextNote ? 'User note: ' + contextNote : ''}`
+        });
+        parts.push({
+          inlineData: {
+            mimeType: vid.mimeType,
+            data: vid.base64
+          }
+        });
+      } else if (mode === 'image') {
+        const img = appState.uploadedMedia.image;
+        if (!img) {
+          showToast("Please upload a screenshot or bookshelf photo first.", "warning");
+          return;
+        }
+        parts.push({
+          text: `Read all text/book spines/titles in this image and extract every recommended item. ${contextNote ? 'User note: ' + contextNote : ''}`
+        });
+        parts.push({
+          inlineData: {
+            mimeType: img.mimeType,
+            data: img.base64
+          }
+        });
+      } else {
+        const textVal = document.getElementById('reel-text-input').value.trim();
+        if (!textVal) {
+          showToast("Please paste a Reel caption, reading list, or podcast notes.", "warning");
+          return;
+        }
+        rawTextForFallback = textVal;
+        parts.push({
+          text: `Extract all recommended items from this text:\n\n${textVal}\n\n${contextNote ? 'Source context: ' + contextNote : ''}`
+        });
+      }
+
+      await executeAIExtraction(parts, systemPrompt, contextNote, rawTextForFallback, targetMode);
+    };
+
+    window.runSampleExtraction = async function () {
+      setStudioMode('text');
+      const tab = appState.activeMediaTab;
+      if (tab === 'book') {
+        document.getElementById('reel-text-input').value = `5 Books That Sharpen Focus & Decision-Making:
+1. "Make It Stick" by Peter C. Brown (Deep Focus)
+2. "The Almanack of Naval Ravikant" by Eric Jorgenson (Clear Thinking)
+3. "Four Thousand Weeks" by Oliver Burkeman (Time & Systems)`;
+        document.getElementById('reel-context-input').value = "Sample BookTok Reading List";
+      } else if (tab === 'podcast') {
+        document.getElementById('reel-text-input').value = `3 High-Signal Podcast Episodes to Queue:
+1. "How to Control Dopamine & Motivation" by Huberman Lab Podcast (Deep Focus)
+2. "The Art of Asking Better Questions" by The Knowledge Project Podcast (Clear Thinking)
+3. "Speaking With Confidence Under Pressure" by Think Fast, Talk Smart Podcast (Public Speaking)`;
+        document.getElementById('reel-context-input').value = "Sample Podcast Queue";
+      } else {
+        document.getElementById('reel-text-input').value = `POV: You want to upgrade your brain, speak like a leader, and master your time. Watch these 5 YouTube videos instead of doomscrolling:
+1. "Deep Work: How to Concentrate Without Distractions" by Cal Newport (Deep Focus)
+2. "How to Speak So People Respect You Instantly" by Charisma on Command (Public Speaking)
+3. "The Science of Nutrition, Protein & Longevity" by Dr. Layne Norton (Food & Diet)
+4. "Think Fast, Talk Smart: Communication Techniques" by Stanford GSB (Clear Thinking)
+5. "How to Build Systems That Make Success Automatic" by Ali Abdaal (Time & Systems)`;
+        document.getElementById('reel-context-input').value = "Sample 5-Video Upgrade Reel";
+      }
+      await handleExtractSubmit();
+    };
+
+    async function executeAIExtraction(parts, systemPrompt, contextNote, rawTextForFallback = "", targetMode = 'auto') {
+      const loadingEl = document.getElementById('extraction-loading');
+      const submitBtn = document.getElementById('extract-submit-btn');
+      const trayEl = document.getElementById('extraction-results-tray');
+
+      loadingEl.classList.remove('hidden');
+      trayEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+
+      const stepTitle = document.getElementById('loading-step-title');
+      const stepSub = document.getElementById('loading-step-sub');
+      stepTitle.textContent = "Scanning content with Gemini Multimodal AI...";
+      stepSub.textContent = "Reading frames, titles, and extracting recommendations...";
+
+      const stepTimer = setTimeout(() => {
+        stepTitle.textContent = "Classifying topics & fetching metadata...";
+        stepSub.textContent = "Matching YouTube links, Open Library covers, and podcast sources...";
+      }, 1600);
+
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                mediaType: { type: "STRING" },
+                title: { type: "STRING" },
+                channel: { type: "STRING" },
+                category: { type: "STRING" },
+                summary: { type: "STRING" },
+                sourceReelTag: { type: "STRING" }
+              },
+              required: ["mediaType", "title", "channel", "category", "summary", "sourceReelTag"]
+            }
+          }
+        }
+      };
+
+      try {
+        let extracted = null;
+        let usedOfflineFallback = false;
+
+        try {
+          if (!getEffectiveGeminiApiKey()) throw new Error("No API key");
+          extracted = await callGeminiWithBackoff(payload);
+        } catch (apiErr) {
+          if (rawTextForFallback) {
+            extracted = smartOfflineTextExtract(rawTextForFallback, contextNote, targetMode);
+            usedOfflineFallback = true;
+          } else {
+            throw apiErr;
+          }
+        }
+
+        clearTimeout(stepTimer);
+
+        if (!Array.isArray(extracted) || extracted.length === 0) {
+          showToast("No items were detected. Try formatting items as a numbered list.", "warning");
+          return;
+        }
+
+        const normalizedDrafts = extracted.map((item, idx) => {
+          const itemType = ['video', 'book', 'podcast'].includes(item.mediaType)
+            ? item.mediaType
+            : (targetMode === 'auto' ? 'video' : targetMode);
+          return {
+            tempId: `draft-${Date.now()}-${idx}`,
+            ...normalizeItem({
+              ...item,
+              mediaType: itemType,
+              sourceReelTag: contextNote || item.sourceReelTag || "Extracted Item"
+            }, itemType)
+          };
+        });
+
+        // Enrich any extracted books via Open Library
+        await Promise.all(normalizedDrafts.map(async d => {
+          if (d.mediaType !== 'book') return;
+          const meta = await lookupOpenLibraryBook(d.title, d.channel);
+          Object.assign(d, meta);
+          if ((!d.channel || d.channel === 'Unknown Author') && meta.resolvedAuthor) {
+            d.channel = meta.resolvedAuthor;
+          }
+        }));
+
+        appState.extractedDrafts = normalizedDrafts;
+        renderExtractedDrafts();
+        if (usedOfflineFallback) {
+          showToast(`Extracted ${appState.extractedDrafts.length} items using Smart Offline Parser!`, "success");
+        } else {
+          showToast(`Extracted ${appState.extractedDrafts.length} items with Gemini AI!`, "success");
+        }
+      } catch (err) {
+        clearTimeout(stepTimer);
+        console.error("Extraction error:", err);
+        const hasKey = Boolean(getEffectiveGeminiApiKey());
+        if (!hasKey) {
+          showToast("Add your Gemini API Key to analyze video/photo files, or use Caption/Text mode offline.", "warning");
+          openApiKeyModal();
+        } else {
+          showToast("AI extraction encountered an issue. Verify your API key or try again.", "error");
+        }
+      } finally {
+        loadingEl.classList.add('hidden');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      }
+    }
+
+    function renderExtractedDrafts() {
+      const tray = document.getElementById('extraction-results-tray');
+      const grid = document.getElementById('extracted-items-grid');
+      const countLabel = document.getElementById('extracted-count-label');
+
+      if (appState.extractedDrafts.length === 0) {
+        tray.classList.add('hidden');
+        return;
+      }
+
+      tray.classList.remove('hidden');
+      countLabel.textContent = `Extracted ${appState.extractedDrafts.length} Item${appState.extractedDrafts.length > 1 ? 's' : ''}`;
+
+      const allCats = getAllCategoryNames();
+      const typeColors = {
+        video: 'bg-[#FF0033]/20 text-rose-300 border-rose-500/40',
+        book: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        podcast: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+      };
+
+      grid.innerHTML = appState.extractedDrafts.map((draft, idx) => {
+        const catOptions = [...new Set([...allCats, draft.category])]
+          .map(c => `<option value="${escapeHtml(c)}" ${c === draft.category ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+          .join('');
+        const previewUrl = draft.mediaType === 'book' ? buildBookLinks(draft).openLibrary : safeExternalUrl(draft.youtubeUrl);
+
+        return `
+          <div class="rounded-xl bg-[#161A26] border border-[#23293A] p-3.5 flex gap-3">
+            ${draft.mediaType === 'book' && draft.coverUrl ? `
+              <img src="${safeExternalUrl(draft.coverUrl)}" alt="" class="w-12 h-16 rounded object-cover shrink-0 border border-[#23293A]" />
+            ` : ''}
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <select onchange="updateDraftMediaType(${idx}, this.value)" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border outline-none cursor-pointer ${typeColors[draft.mediaType] || typeColors.video}">
+                      <option value="video" ${draft.mediaType === 'video' ? 'selected' : ''}>Video</option>
+                      <option value="book" ${draft.mediaType === 'book' ? 'selected' : ''}>Book</option>
+                      <option value="podcast" ${draft.mediaType === 'podcast' ? 'selected' : ''}>Podcast</option>
+                    </select>
+                    <span class="text-[11px] font-medium text-indigo-300 truncate">${escapeHtml(draft.channel)}</span>
+                  </div>
+                  <button onclick="removeDraft(${idx})" class="text-slate-500 hover:text-rose-400 transition p-0.5 shrink-0" title="Remove item">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <h4 class="text-sm font-semibold text-white leading-snug">${escapeHtml(draft.title)}</h4>
+                <p class="text-xs text-slate-400 line-clamp-2">${escapeHtml(draft.summary)}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#23293A]/70">
+                <select onchange="updateDraftCategory(${idx}, this.value)" class="rounded-lg bg-[#090B10] border border-[#23293A] text-xs text-slate-200 px-2.5 py-1.5 outline-none focus:border-indigo-500">
+                  ${catOptions}
+                </select>
+                <a href="${previewUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1">
+                  <span>${draft.mediaType === 'book' ? 'Open Library' : 'Search YT'}</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    window.updateDraftMediaType = async function (index, newType) {
+      const draft = appState.extractedDrafts[index];
+      if (!draft) return;
+      draft.mediaType = newType;
+      if (newType === 'book' && !draft.olChecked) {
+        const meta = await lookupOpenLibraryBook(draft.title, draft.channel);
+        Object.assign(draft, meta);
+      }
+      renderExtractedDrafts();
+    };
+
+    window.updateDraftCategory = function (index, newCat) {
+      if (appState.extractedDrafts[index]) {
+        appState.extractedDrafts[index].category = newCat;
+      }
+    };
+
+    window.removeDraft = function (index) {
+      appState.extractedDrafts.splice(index, 1);
+      renderExtractedDrafts();
+    };
+
+    window.discardExtracted = function () {
+      appState.extractedDrafts = [];
+      renderExtractedDrafts();
+    };
+
+    window.saveAllExtracted = async function () {
+      if (appState.extractedDrafts.length === 0) return;
+
+      const draftsToSave = [...appState.extractedDrafts];
+      appState.extractedDrafts = [];
+      renderExtractedDrafts();
+
+      const existingCats = getAllCategoryNames().map(c => c.toLowerCase());
+      for (const draft of draftsToSave) {
+        if (draft.category && !existingCats.includes(draft.category.toLowerCase())) {
+          existingCats.push(draft.category.toLowerCase());
+          await persistCategory(draft.category);
+        }
+      }
+
+      for (let i = 0; i < draftsToSave.length; i++) {
+        const { tempId, ...itemData } = draftsToSave[i];
+        itemData.createdAt = Date.now() + i;
+        await persistVideo(itemData);
+      }
+
+      const firstType = draftsToSave[0]?.mediaType;
+      if (firstType && appState.activeMediaTab !== 'all' && appState.activeMediaTab !== firstType) {
+        selectMediaTab(firstType);
+      }
+      showToast(`Saved ${draftsToSave.length} item${draftsToSave.length > 1 ? 's' : ''} to your Vault!`, "success");
+    };
+
+    // =========================================================================
+    // 5. CRUD OPERATIONS (FIRESTORE + LOCALSTORAGE)
+    // =========================================================================
+    async function persistVideo(itemObj) {
+      const normalized = normalizeItem(itemObj, itemObj.mediaType || 'video');
+      if (db && appState.user) {
+        const videosCol = collection(db, 'artifacts', appId, 'users', appState.userId, 'videos');
+        await addDoc(videosCol, normalized);
+      } else {
+        appState.videos.unshift({ id: 'local-' + Date.now() + Math.random(), ...normalized });
+        saveToLocalStorage();
+        renderAll();
+      }
+    }
+
+    async function persistCategory(catName) {
+      const cleanName = catName.trim();
+      if (!cleanName) return;
+      if (getAllCategoryNames().some(c => c.toLowerCase() === cleanName.toLowerCase())) return;
+
+      if (db && appState.user) {
+        const catsCol = collection(db, 'artifacts', appId, 'users', appState.userId, 'categories');
+        await addDoc(catsCol, { name: cleanName, createdAt: Date.now() });
+      } else {
+        appState.customCategories.push({ id: 'cat-' + Date.now(), name: cleanName, createdAt: Date.now() });
+        saveToLocalStorage();
+        renderAll();
+      }
+    }
+
+    window.cycleItemStatus = async function (itemId) {
+      const target = appState.videos.find(v => v.id === itemId);
+      if (!target) return;
+
+      let nextStatus = target.status === 'done' ? 'todo' : 'done';
+      if (target.mediaType === 'book') {
+        const order = ['todo', 'in_progress', 'done'];
+        nextStatus = order[(order.indexOf(target.status || 'todo') + 1) % order.length];
+      }
+      const nextWatched = nextStatus === 'done';
+
+      if (db && appState.user && !itemId.startsWith('local-')) {
+        const docRef = doc(db, 'artifacts', appId, 'users', appState.userId, 'videos', itemId);
+        await updateDoc(docRef, { status: nextStatus, watched: nextWatched });
+      } else {
+        target.status = nextStatus;
+        target.watched = nextWatched;
+        saveToLocalStorage();
+        renderAll();
+      }
+
+      updatePlayerModalWatchButton(itemId);
+      const labels = {
+        video: { todo: 'Moved back to To Watch', done: 'Marked as Watched' },
+        book: { todo: 'Marked as Want to Read', in_progress: 'Marked as Reading', done: 'Marked as Finished' },
+        podcast: { todo: 'Moved back to To Listen', done: 'Marked as Listened' }
+      };
+      showToast(labels[target.mediaType]?.[nextStatus] || 'Status updated', 'info');
+    };
+
+    window.changeVideoCategory = async function (videoId, newCategory) {
+      if (db && appState.user && !videoId.startsWith('local-')) {
+        const docRef = doc(db, 'artifacts', appId, 'users', appState.userId, 'videos', videoId);
+        await updateDoc(docRef, { category: newCategory });
+      } else {
+        const target = appState.videos.find(v => v.id === videoId);
+        if (target) target.category = newCategory;
+        saveToLocalStorage();
+        renderAll();
+      }
+      showToast(`Moved to "${newCategory}"`, "info");
+    };
+
+    window.deleteVideo = async function (videoId) {
+      if (db && appState.user && !videoId.startsWith('local-')) {
+        const docRef = doc(db, 'artifacts', appId, 'users', appState.userId, 'videos', videoId);
+        await deleteDoc(docRef);
+      } else {
+        appState.videos = appState.videos.filter(v => v.id !== videoId);
+        saveToLocalStorage();
+        renderAll();
+      }
+      showToast("Removed from Vault", "info");
+    };
+
+    window.deleteCustomCategory = async function (catId, catName) {
+      const affected = appState.videos.filter(v => v.category === catName);
+      for (const vid of affected) {
+        await changeVideoCategory(vid.id, 'Deep Focus');
+      }
+
+      if (db && appState.user && !catId.startsWith('cat-')) {
+        const docRef = doc(db, 'artifacts', appId, 'users', appState.userId, 'categories', catId);
+        await deleteDoc(docRef);
+      } else {
+        appState.customCategories = appState.customCategories.filter(c => c.id !== catId);
+        saveToLocalStorage();
+      }
+
+      if (appState.activeCategory === catName) {
+        appState.activeCategory = 'All';
+      }
+      renderAll();
+      showToast(`Deleted category "${catName}"`, "info");
+    };
+
+    // =========================================================================
+    // 6. EMBEDDED VIDEO/PODCAST PLAYER & BOOK DETAILS MODALS
+    // =========================================================================
+    window.openPlayerModal = function (itemId) {
+      const item = appState.videos.find(v => v.id === itemId);
+      if (!item) return;
+      appState.activeModalVideoId = itemId;
+
+      document.getElementById('player-modal-category').textContent = item.category;
+      document.getElementById('player-modal-channel').textContent = item.channel;
+      document.getElementById('player-modal-title').textContent = item.title;
+      document.getElementById('player-modal-summary').textContent = item.summary;
+      document.getElementById('player-modal-yt-link').href = safeExternalUrl(item.youtubeUrl);
+      document.getElementById('player-modal-yt-label').textContent = item.mediaType === 'podcast' ? 'Open Podcast on YT' : 'Open YouTube';
+
+      const embedContainer = document.getElementById('player-embed-container');
+      const ytId = item.youtubeId || extractYouTubeId(item.youtubeUrl);
+
+      if (ytId) {
+        embedContainer.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/${escapeHtml(ytId)}?autoplay=1&rel=0"
+            title="${escapeHtml(item.title)}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+      } else {
+        embedContainer.innerHTML = `
+          <div class="p-8 text-center max-w-md space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#FF0033]/15 border border-[#FF0033]/30 text-[#FF0033] flex items-center justify-center mx-auto">
+              <i data-lucide="${item.mediaType === 'podcast' ? 'headphones' : 'youtube'}" class="w-7 h-7"></i>
+            </div>
+            <h4 class="text-base font-bold text-white">Direct Video ID Not Linked Yet</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Launch YouTube search above to find the exact episode/video, or paste its YouTube URL below to enable inline playback.</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="link-yt-id-input" type="text" placeholder="Paste YouTube URL or ID..." class="flex-1 rounded-xl bg-[#090B10] border border-[#23293A] px-3 py-2 text-xs text-white outline-none font-mono" />
+              <button onclick="attachYouTubeUrlToVideo('${item.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">Link & Play</button>
+            </div>
+          </div>
+        `;
+      }
+
+      updatePlayerModalWatchButton(itemId);
+      document.getElementById('player-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.attachYouTubeUrlToVideo = async function (videoId) {
+      const inputVal = document.getElementById('link-yt-id-input')?.value.trim();
+      const parsedId = extractYouTubeId(inputVal);
+      if (!parsedId) {
+        showToast("Please paste a valid YouTube link or 11-character video ID.", "warning");
+        return;
+      }
+      const newUrl = `https://www.youtube.com/watch?v=${parsedId}`;
+      if (db && appState.user && !videoId.startsWith('local-')) {
+        const docRef = doc(db, 'artifacts', appId, 'users', appState.userId, 'videos', videoId);
+        await updateDoc(docRef, { youtubeId: parsedId, youtubeUrl: newUrl });
+      } else {
+        const target = appState.videos.find(v => v.id === videoId);
+        if (target) {
+          target.youtubeId = parsedId;
+          target.youtubeUrl = newUrl;
+        }
+        saveToLocalStorage();
+        renderAll();
+      }
+      showToast("Linked YouTube video!", "success");
+      openPlayerModal(videoId);
+    };
+
+    function updatePlayerModalWatchButton(itemId) {
+      const item = appState.videos.find(v => v.id === itemId);
+      const label = document.getElementById('player-modal-watch-label');
+      if (item && label) {
+        if (item.mediaType === 'podcast') {
+          label.textContent = item.status === 'done' ? 'Listened ✓' : 'Mark Listened';
+        } else {
+          label.textContent = item.status === 'done' ? 'Watched ✓' : 'Mark Watched';
+        }
+      }
+    }
+
+    window.toggleCurrentModalItemDone = function () {
+      if (appState.activeModalVideoId) {
+        cycleItemStatus(appState.activeModalVideoId);
+      }
+    };
+
+    window.closePlayerModal = function () {
+      document.getElementById('player-embed-container').innerHTML = '';
+      document.getElementById('player-modal').classList.add('hidden');
+      appState.activeModalVideoId = null;
+    };
+
+    window.openBookModal = function (itemId) {
+      const b = appState.videos.find(v => v.id === itemId);
+      if (!b) return;
+      const links = buildBookLinks(b);
+      const coverUrl = b.coverUrl ? safeExternalUrl(b.coverUrl) : '';
+      const statusLabels = { todo: 'Want to Read', in_progress: 'Reading', done: 'Finished ✓' };
+
+      document.getElementById('book-modal-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-5">
+          <div class="shrink-0 flex justify-center">
+            ${coverUrl ? `
+              <img src="${coverUrl}" alt="${escapeHtml(b.title)}" class="w-36 h-52 object-cover rounded-lg book-spine-shadow border border-[#23293A]" />
+            ` : `
+              <div class="w-36 h-52 rounded-lg bg-gradient-to-br from-amber-900/60 via-[#161A26] to-[#090B10] border border-amber-500/30 p-3 flex flex-col justify-between book-spine-shadow">
+                <span class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Book</span>
+                <span class="text-sm font-bold text-white leading-snug">${escapeHtml(b.title)}</span>
+                <span class="text-xs text-slate-400">${escapeHtml(b.channel)}</span>
+              </div>
+            `}
+          </div>
+          <div class="flex-1 space-y-3 min-w-0">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border bg-indigo-500/15 text-indigo-300 border-indigo-500/30">${escapeHtml(b.category)}</span>
+                <button onclick="cycleItemStatus('${b.id}'); openBookModal('${b.id}');" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 transition">
+                  ${statusLabels[b.status] || 'Want to Read'}
+                </button>
+              </div>
+              <h3 class="text-lg font-bold text-white leading-snug">${escapeHtml(b.title)}</h3>
+              <p class="text-sm text-amber-300 font-medium">${escapeHtml(b.channel)}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-xs text-slate-400">
+              ${b.publishYear ? `<span class="px-2.5 py-1 rounded-lg bg-[#090B10] border border-[#23293A]">Published: <strong class="text-slate-200">${escapeHtml(b.publishYear)}</strong></span>` : ''}
+              ${b.pageCount ? `<span class="px-2.5 py-1 rounded-lg bg-[#090B10] border border-[#23293A]">Pages: <strong class="text-slate-200">${escapeHtml(b.pageCount)}</strong></span>` : ''}
+              ${b.rating ? `<span class="px-2.5 py-1 rounded-lg bg-[#090B10] border border-[#23293A]">Rating: <strong class="text-amber-300">★ ${escapeHtml(b.rating)}</strong></span>` : ''}
+              ${b.isbn ? `<span class="px-2.5 py-1 rounded-lg bg-[#090B10] border border-[#23293A] font-mono">ISBN: <strong class="text-slate-200">${escapeHtml(b.isbn)}</strong></span>` : ''}
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(b.summary)}</p>
+
+            <div class="grid grid-cols-2 gap-2 pt-2">
+              <a href="${links.openLibrary}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 text-center transition">Open Library ↗</a>
+              <a href="${links.goodreads}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#161A26] hover:bg-[#1E2434] text-slate-100 border border-[#23293A] text-center transition">Goodreads ↗</a>
+              <a href="${links.worldcat}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#161A26] hover:bg-[#1E2434] text-slate-100 border border-[#23293A] text-center transition">Local Library ↗</a>
+              <a href="${links.amazon}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#161A26] hover:bg-[#1E2434] text-slate-100 border border-[#23293A] text-center transition">Amazon Books ↗</a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('book-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeBookModal = function () {
+      document.getElementById('book-modal').classList.add('hidden');
+    };
+
+    // =========================================================================
+    // 7. BACKUP, RESTORE, RESET & GITHUB README MODAL
+    // =========================================================================
+    window.openBackupModal = function () {
+      document.getElementById('github-readme-text').value = GITHUB_README_CONTENT;
+      toggleResetConfirm(false);
+      document.getElementById('backup-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    window.closeBackupModal = function () {
+      document.getElementById('backup-modal').classList.add('hidden');
+    };
+
+    window.toggleResetConfirm = function (show) {
+      const box = document.getElementById('reset-confirm-box');
+      if (show) box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    };
+
+    window.exportVaultJson = function () {
+      const backupPayload = {
+        app: "ReelVault",
+        exportedAt: new Date().toISOString(),
+        customCategories: appState.customCategories,
+        videos: appState.videos
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reelvault-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded ReelVault JSON backup!", "success");
+    };
+
+    window.importVaultJson = function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed?.videos) ? parsed.videos : parsed?.items;
+          if (!parsed || !Array.isArray(list)) {
+            throw new Error("Invalid ReelVault backup structure");
+          }
+
+          if (Array.isArray(parsed.customCategories)) {
+            for (const cat of parsed.customCategories) {
+              if (cat?.name) await persistCategory(cat.name);
+            }
+          }
+
+          const existingKeys = new Set(appState.videos.map(v => `${v.mediaType}:${v.title.toLowerCase()}`));
+          let importedCount = 0;
+
+          for (const item of list) {
+            const mType = item.mediaType || 'video';
+            if (!item?.title || existingKeys.has(`${mType}:${item.title.toLowerCase()}`)) continue;
+            await persistVideo(normalizeItem(item, mType));
+            importedCount++;
+          }
+
+          closeBackupModal();
+          enrichMissingBookCovers();
+          showToast(`Restored ${importedCount} new item${importedCount === 1 ? '' : 's'} from backup!`, "success");
+        } catch (err) {
+          showToast("Invalid JSON backup file. Please check the file format.", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    window.executeVaultReset = async function () {
+      if (db && appState.user) {
+        for (const vid of appState.videos) {
+          if (!vid.id.startsWith('local-')) {
+            await deleteDoc(doc(db, 'artifacts', appId, 'users', appState.userId, 'videos', vid.id));
+          }
+        }
+        for (const item of [...STARTER_VIDEOS, ...STARTER_BOOKS, ...STARTER_PODCASTS]) {
+          await addDoc(collection(db, 'artifacts', appId, 'users', appState.userId, 'videos'), normalizeItem(item, item.mediaType));
+        }
+      } else {
+        appState.videos = getFullStarterItems();
+        appState.customCategories = [];
+        appState.activeCategory = 'All';
+        saveToLocalStorage();
+        renderAll();
+        enrichMissingBookCovers();
+      }
+      toggleResetConfirm(false);
+      closeBackupModal();
+      showToast("Restored original 12 videos, 10 books & 6 podcasts!", "success");
+    };
+
+    window.copyReadmeToClipboard = function () {
+      const textarea = document.getElementById('github-readme-text');
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast("Copied GitHub README.md to clipboard!", "success");
+      } catch (e) {
+        showToast("Select and copy the README text manually.", "warning");
+      }
+    };
+
+    // =========================================================================
+    // 8. STUDIO FILE HANDLING & MODALS
+    // =========================================================================
+    window.setStudioMode = function (mode) {
+      appState.studioMode = mode;
+      ['video', 'image', 'text'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (m === mode) {
+          tab.className = "studio-tab py-2 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition bg-[#161A26] text-white shadow";
+          panel.classList.remove('hidden');
+        } else {
+          tab.className = "studio-tab py-2 px-3 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition text-slate-400 hover:text-slate-200";
+          panel.classList.add('hidden');
+        }
+      });
+    };
+
+    window.handleFileSelect = function (event, type) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const maxBytes = 18 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        showToast("File exceeds 18MB limit. Please upload a shorter clip or a screenshot.", "warning");
+        event.target.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        const base64Data = dataUrl.split(',')[1];
+        appState.uploadedMedia[type] = {
+          base64: base64Data,
+          mimeType: file.type || (type === 'video' ? 'video/mp4' : 'image/png'),
+          name: file.name
+        };
+
+        if (type === 'video') {
+          document.getElementById('video-empty-state').classList.add('hidden');
+          document.getElementById('video-preview-state').classList.remove('hidden');
+          document.getElementById('video-preview-player').src = dataUrl;
+          document.getElementById('video-file-name').textContent = file.name;
+        } else {
+          document.getElementById('image-empty-state').classList.add('hidden');
+          document.getElementById('image-preview-state').classList.remove('hidden');
+          document.getElementById('image-preview-img').src = dataUrl;
+          document.getElementById('image-file-name').textContent = file.name;
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.clearMedia = function (event, type) {
+      event.preventDefault();
+      event.stopPropagation();
+      appState.uploadedMedia[type] = null;
+
+      if (type === 'video') {
+        document.getElementById('video-file-input').value = "";
+        document.getElementById('video-preview-player').src = "";
+        document.getElementById('video-preview-state').classList.add('hidden');
+        document.getElementById('video-empty-state').classList.remove('hidden');
+      } else {
+        document.getElementById('image-file-input').value = "";
+        document.getElementById('image-preview-img').src = "";
+        document.getElementById('image-preview-state').classList.add('hidden');
+        document.getElementById('image-empty-state').classList.remove('hidden');
+      }
+    };
+
+    window.toggleStudioBody = function () {
+      appState.studioExpanded = !appState.studioExpanded;
+      const body = document.getElementById('studio-body');
+      const icon = document.getElementById('toggle-studio-icon');
+      if (appState.studioExpanded) {
+        body.classList.remove('hidden');
+        icon.setAttribute('data-lucide', 'chevron-up');
+      } else {
+        body.classList.add('hidden');
+        icon.setAttribute('data-lucide', 'chevron-down');
+      }
+      lucide.createIcons();
+    };
+
+    window.scrollToStudio = function () {
+      if (!appState.studioExpanded) toggleStudioBody();
+      document.getElementById('extraction-studio').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.openCategoryModal = function () {
+      document.getElementById('new-category-input').value = '';
+      document.getElementById('category-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('new-category-input').focus(), 50);
+    };
+
+    window.closeCategoryModal = function () {
+      document.getElementById('category-modal').classList.add('hidden');
+    };
+
+    window.createNewCategory = async function () {
+      const input = document.getElementById('new-category-input');
+      const name = input.value.trim();
+      if (!name) {
+        showToast("Enter a category name first.", "warning");
+        return;
+      }
+      await persistCategory(name);
+      appState.activeCategory = name;
+      closeCategoryModal();
+      renderAll();
+      showToast(`Created category "${name}"`, "success");
+    };
+
+    window.setManualMediaType = function (type) {
+      appState.manualMediaType = type;
+      const styles = {
+        video: 'bg-[#FF0033] text-white',
+        book: 'bg-amber-500 text-slate-950',
+        podcast: 'bg-emerald-500 text-slate-950'
+      };
+      ['video', 'book', 'podcast'].forEach(t => {
+        const btn = document.getElementById(`manual-type-${t}`);
+        btn.className = `py-1.5 rounded-lg text-xs font-semibold transition ${t === type ? styles[t] : 'text-slate-400 hover:text-white'}`;
+      });
+
+      const isBook = type === 'book';
+      const isPodcast = type === 'podcast';
+      document.getElementById('manual-title-label').textContent = isBook ? 'Book Title *' : (isPodcast ? 'Podcast Episode / Show Title *' : 'Video Title *');
+      document.getElementById('manual-title').placeholder = isBook ? 'e.g., Clear Thinking' : (isPodcast ? 'e.g., How to Focus — Huberman Lab' : 'e.g., How to Speak So That People Want to Listen');
+      document.getElementById('manual-channel-label').textContent = isBook ? 'Author' : (isPodcast ? 'Podcast Show / Host' : 'Creator / Channel');
+      document.getElementById('manual-channel').placeholder = isBook ? 'e.g., Shane Parrish' : (isPodcast ? 'e.g., Huberman Lab' : 'e.g., TED / Julian Treasure');
+
+      document.getElementById('manual-url-wrap').classList.toggle('hidden', isBook);
+      document.getElementById('manual-book-isbn-wrap').classList.toggle('hidden', !isBook);
+      document.getElementById('manual-url-label').textContent = isPodcast
+        ? 'YouTube / Episode URL (Optional — enables inline player if YouTube)'
+        : 'YouTube URL or Video ID (Enables Thumbnail & Embed)';
+
+      const saveBtn = document.getElementById('manual-save-btn');
+      saveBtn.className = `px-4 py-2 rounded-xl text-xs font-semibold shadow-lg transition ${
+        isBook
+          ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/20'
+          : isPodcast
+            ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/20'
+            : 'bg-gradient-to-r from-[#FF0033] to-rose-600 text-white shadow-rose-600/20'
+      }`;
+    };
+
+    window.openManualModal = function () {
+      const select = document.getElementById('manual-category');
+      const cats = getAllCategoryNames();
+      select.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}" ${c === appState.activeCategory ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+
+      document.getElementById('manual-title').value = '';
+      document.getElementById('manual-channel').value = '';
+      document.getElementById('manual-url').value = '';
+      document.getElementById('manual-isbn').value = '';
+      document.getElementById('manual-summary').value = '';
+      setManualMediaType(appState.activeMediaTab === 'all' ? 'video' : appState.activeMediaTab);
+      document.getElementById('manual-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('manual-title').focus(), 50);
+    };
+
+    window.closeManualModal = function () {
+      document.getElementById('manual-modal').classList.add('hidden');
+    };
+
+    window.saveManualItem = async function () {
+      const mType = appState.manualMediaType;
+      const title = document.getElementById('manual-title').value.trim();
+      if (!title) {
+        showToast("Please enter a title.", "warning");
+        return;
+      }
+      const channel = document.getElementById('manual-channel').value.trim();
+      const category = document.getElementById('manual-category').value;
+      const summary = document.getElementById('manual-summary').value.trim() || "Added manually to ReelVault.";
+
+      if (mType === 'book') {
+        const isbn = document.getElementById('manual-isbn').value.trim();
+        const saveBtn = document.getElementById('manual-save-btn');
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Fetching Open Library...";
+        const meta = await lookupOpenLibraryBook(title, channel, isbn);
+        await persistVideo({
+          mediaType: 'book',
+          title,
+          channel: channel || meta.resolvedAuthor || "Unknown Author",
+          category,
+          summary,
+          sourceReelTag: "Manual Entry",
+          status: 'todo',
+          watched: false,
+          createdAt: Date.now(),
+          ...meta
+        });
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save to Vault";
+      } else {
+        const rawUrl = document.getElementById('manual-url').value.trim();
+        const ytId = extractYouTubeId(rawUrl);
+        const fallbackChannel = mType === 'podcast' ? 'Podcast Show' : 'YouTube Creator';
+        const youtubeUrl = ytId
+          ? `https://www.youtube.com/watch?v=${ytId}`
+          : (rawUrl && (rawUrl.startsWith('http://') || rawUrl.startsWith('https://'))
+            ? rawUrl
+            : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} ${channel || ''}`)}`);
+
+        await persistVideo({
+          mediaType: mType,
+          youtubeId: ytId || null,
+          title,
+          channel: channel || fallbackChannel,
+          category,
+          summary,
+          sourceReelTag: "Manual Entry",
+          youtubeUrl,
+          status: 'todo',
+          watched: false,
+          createdAt: Date.now()
+        });
+      }
+
+      closeManualModal();
+      showToast(`Added ${mType} to your Vault!`, "success");
+    };
+
+    window.openApiKeyModal = function () {
+      const existing = localStorage.getItem(LOCAL_STORAGE_API_KEY) || '';
+      document.getElementById('gemini-apikey-input').value = existing;
+      document.getElementById('apikey-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('gemini-apikey-input').focus(), 50);
+    };
+
+    window.closeApiKeyModal = function () {
+      document.getElementById('apikey-modal').classList.add('hidden');
+    };
+
+    window.saveCustomApiKey = function () {
+      const val = document.getElementById('gemini-apikey-input').value.trim();
+      if (!val) {
+        showToast("Please enter a valid Gemini API key.", "warning");
+        return;
+      }
+      localStorage.setItem(LOCAL_STORAGE_API_KEY, val);
+      updateApiKeyIndicator();
+      closeApiKeyModal();
+      showToast("Gemini API key saved to browser!", "success");
+    };
+
+    window.clearCustomApiKey = function () {
+      localStorage.removeItem(LOCAL_STORAGE_API_KEY);
+      document.getElementById('gemini-apikey-input').value = '';
+      updateApiKeyIndicator();
+      closeApiKeyModal();
+      showToast("Cleared saved API key.", "info");
+    };
+
+    // =========================================================================
+    // 9. RENDERING ENGINE (TOP MEDIA TABS, SIDEBAR, PILLS, CARDS)
+    // =========================================================================
+    window.selectMediaTab = function (tab) {
+      appState.activeMediaTab = tab;
+      if (tab !== 'book' && appState.statusFilter === 'in_progress') {
+        appState.statusFilter = 'all';
+      }
+      updateContextualLabels();
+      renderAll();
+    };
+
+    window.selectCategory = function (catName) {
+      appState.activeCategory = catName;
+      renderAll();
+    };
+
+    window.setStatusFilter = function (status) {
+      appState.statusFilter = status;
+      renderStatusFilterButtons();
+      renderLibrary();
+    };
+
+    function renderStatusFilterButtons() {
+      const tab = appState.activeMediaTab;
+      const todoBtn = document.getElementById('status-todo');
+      const inProgBtn = document.getElementById('status-in_progress');
+      const doneBtn = document.getElementById('status-done');
+
+      if (tab === 'book') {
+        todoBtn.textContent = 'Want to Read';
+        inProgBtn.classList.remove('hidden');
+        doneBtn.textContent = 'Finished';
+      } else if (tab === 'podcast') {
+        todoBtn.textContent = 'To Listen';
+        inProgBtn.classList.add('hidden');
+        doneBtn.textContent = 'Listened';
+      } else if (tab === 'all') {
+        todoBtn.textContent = 'Pending';
+        inProgBtn.classList.remove('hidden');
+        doneBtn.textContent = 'Completed';
+      } else {
+        todoBtn.textContent = 'To Watch';
+        inProgBtn.classList.add('hidden');
+        doneBtn.textContent = 'Watched';
+      }
+
+      ['all', 'todo', 'in_progress', 'done'].forEach(s => {
+        const btn = document.getElementById(`status-${s}`);
+        if (!btn) return;
+        const active = appState.statusFilter === s;
+        btn.className = `${s === 'in_progress' && tab !== 'book' && tab !== 'all' ? 'hidden ' : ''}status-btn px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+          active ? 'bg-[#161A26] text-white' : 'text-slate-400 hover:text-slate-200'
+        }`;
+      });
+    }
+
+    function updateContextualLabels() {
+      const tab = appState.activeMediaTab;
+      const sampleLabel = document.getElementById('try-sample-label');
+      const extractLabel = document.getElementById('extract-submit-label');
+      const sidebarAddLabel = document.getElementById('sidebar-add-label');
+
+      if (tab === 'book') {
+        sampleLabel.textContent = 'Try Sample Books';
+        extractLabel.textContent = 'Extract Books';
+        sidebarAddLabel.textContent = 'Add Book';
+      } else if (tab === 'podcast') {
+        sampleLabel.textContent = 'Try Sample Podcasts';
+        extractLabel.textContent = 'Extract Podcasts';
+        sidebarAddLabel.textContent = 'Add Podcast';
+      } else if (tab === 'all') {
+        sampleLabel.textContent = 'Try Sample Reel';
+        extractLabel.textContent = 'Extract Items';
+        sidebarAddLabel.textContent = 'Add Item';
+      } else {
+        sampleLabel.textContent = 'Try Sample Reel';
+        extractLabel.textContent = 'Extract YouTube Videos';
+        sidebarAddLabel.textContent = 'Add YouTube Link';
+      }
+      renderStatusFilterButtons();
+    }
+
+    window.resetFilters = function () {
+      appState.activeCategory = 'All';
+      appState.statusFilter = 'all';
+      document.getElementById('search-input').value = '';
+      renderStatusFilterButtons();
+      renderAll();
+    };
+
+    function renderTopMediaTabs() {
+      const container = document.getElementById('top-media-tabs');
+      const videoCount = appState.videos.filter(i => i.mediaType === 'video').length;
+      const bookCount = appState.videos.filter(i => i.mediaType === 'book').length;
+      const podcastCount = appState.videos.filter(i => i.mediaType === 'podcast').length;
+      const allCount = appState.videos.length;
+
+      document.getElementById('top-total-summary').textContent = `${allCount} total saved`;
+
+      const tabs = [
+        { id: 'video', label: 'Videos', count: videoCount, icon: 'youtube', activeCls: 'bg-[#FF0033] text-white border-[#FF0033] shadow-lg shadow-rose-600/25', badgeCls: 'bg-black/25 text-white' },
+        { id: 'book', label: 'Books', count: bookCount, icon: 'book-open', activeCls: 'bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/20', badgeCls: 'bg-black/20 text-slate-950' },
+        { id: 'podcast', label: 'Podcasts', count: podcastCount, icon: 'headphones', activeCls: 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-lg shadow-emerald-500/20', badgeCls: 'bg-black/20 text-slate-950' },
+        { id: 'all', label: 'All', count: allCount, icon: 'layers', activeCls: 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/20', badgeCls: 'bg-black/25 text-white' }
+      ];
+
+      container.innerHTML = tabs.map(t => {
+        const active = appState.activeMediaTab === t.id;
+        return `
+          <button onclick="selectMediaTab('${t.id}')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+              active
+                ? t.activeCls
+                : 'bg-[#11141D] text-slate-300 border-[#23293A] hover:bg-[#161A26] hover:text-white'
+            }">
+            <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+            <span>${t.label}</span>
+            <span class="font-mono text-[11px] px-1.5 py-0.2 rounded-md ${active ? t.badgeCls : 'bg-[#090B10] text-slate-400'}">${t.count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderTopMediaTabs();
+      updateContextualLabels();
+      renderNavigation();
+      renderLibrary();
+      lucide.createIcons();
+    }
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-category-list');
+      const mobilePills = document.getElementById('mobile-category-pills');
+      const totalBadge = document.getElementById('vault-total-badge');
+
+      const scopedItems = appState.activeMediaTab === 'all'
+        ? appState.videos
+        : appState.videos.filter(v => v.mediaType === appState.activeMediaTab);
+
+      totalBadge.textContent = scopedItems.length;
+
+      const allItems = [
+        { name: 'All', count: scopedItems.length, icon: 'layers', customId: null },
+        ...DEFAULT_CATEGORIES.map(name => ({
+          name,
+          count: scopedItems.filter(v => v.category === name).length,
+          icon: CATEGORY_META[name]?.icon || 'folder',
+          customId: null
+        })),
+        ...appState.customCategories.map(c => ({
+          name: c.name,
+          count: scopedItems.filter(v => v.category === c.name).length,
+          icon: 'folder-heart',
+          customId: c.id
+        }))
+      ];
+
+      desktopNav.innerHTML = allItems.map(item => {
+        const active = appState.activeCategory === item.name;
+        const meta = CATEGORY_META[item.name];
+        const iconColor = active ? 'text-white' : (meta?.color || 'text-indigo-400');
+
+        return `
+          <div class="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium cursor-pointer transition ${active ? 'bg-indigo-600/20 text-white border border-indigo-500/30' : 'text-slate-400 hover:text-slate-200 hover:bg-[#161A26]'}" onclick="selectCategory('${escapeJs(item.name)}')">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${iconColor}"></i>
+              <span class="truncate">${escapeHtml(item.name)}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-mono px-1.5 py-0.5 rounded-md ${active ? 'bg-indigo-500/30 text-indigo-200' : 'bg-[#090B10] text-slate-500'}">${item.count}</span>
+              ${item.customId ? `
+                <button onclick="event.stopPropagation(); deleteCustomCategory('${item.customId}', '${escapeJs(item.name)}')" class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-rose-400 p-0.5 transition" title="Delete custom category">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mobilePills.innerHTML = allItems.map(item => {
+        const active = appState.activeCategory === item.name;
+        return `
+          <button onclick="selectCategory('${escapeJs(item.name)}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition flex items-center gap-1.5 ${active ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-600/25' : 'bg-[#11141D] border-[#23293A] text-slate-300 hover:border-slate-600'}">
+            <span>${escapeHtml(item.name)}</span>
+            <span class="font-mono text-[10px] opacity-80">(${item.count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('videos-grid');
+      const emptyState = document.getElementById('empty-library-state');
+      const heading = document.getElementById('active-category-heading');
+      const subtitle = document.getElementById('active-category-subtitle');
+      const countPill = document.getElementById('filtered-count-pill');
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const tabHeadingMap = {
+        video: 'All Saved Videos',
+        book: 'All Saved Books',
+        podcast: 'All Saved Podcasts',
+        all: 'All Saved Media'
+      };
+      const tabSubtitleMap = {
+        video: 'Curated YouTube videos extracted from your favorite Reels & shorts.',
+        book: 'Book recommendations enriched with Open Library covers, ISBNs & library links.',
+        podcast: 'High-signal podcast episodes & shows saved from clips and show notes.',
+        all: 'Every YouTube video, book, and podcast in your personal knowledge vault.'
+      };
+
+      heading.textContent = appState.activeCategory === 'All'
+        ? (tabHeadingMap[appState.activeMediaTab] || 'All Saved Videos')
+        : appState.activeCategory;
+      subtitle.textContent = tabSubtitleMap[appState.activeMediaTab] || tabSubtitleMap.video;
+
+      const filtered = appState.videos.filter(v => {
+        const matchesTab = appState.activeMediaTab === 'all' || v.mediaType === appState.activeMediaTab;
+        const matchesCat = appState.activeCategory === 'All' || v.category === appState.activeCategory;
+        const matchesStatus = appState.statusFilter === 'all' || v.status === appState.statusFilter;
+        const matchesQuery =
+          !query ||
+          (v.title && v.title.toLowerCase().includes(query)) ||
+          (v.channel && v.channel.toLowerCase().includes(query)) ||
+          (v.summary && v.summary.toLowerCase().includes(query)) ||
+          (v.sourceReelTag && v.sourceReelTag.toLowerCase().includes(query)) ||
+          (v.isbn && v.isbn.toLowerCase().includes(query));
+
+        return matchesTab && matchesCat && matchesStatus && matchesQuery;
+      });
+
+      countPill.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const allCats = getAllCategoryNames();
+
+      grid.innerHTML = filtered.map(item => {
+        if (item.mediaType === 'book') return renderBookCard(item, allCats);
+        if (item.mediaType === 'podcast') return renderPodcastCard(item, allCats);
+        return renderVideoCard(item, allCats);
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderVideoCard(video, allCats) {
+      const meta = CATEGORY_META[video.category] || {
+        icon: 'folder-heart',
+        badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        gradient: 'from-indigo-600/25 via-slate-900 to-[#161A26]'
+      };
+
+      const catOptions = [...new Set([...allCats, video.category])]
+        .map(c => `<option value="${escapeHtml(c)}" ${c === video.category ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+        .join('');
+
+      const ytId = video.youtubeId || extractYouTubeId(video.youtubeUrl);
+      const thumbUrl = ytId ? `https://i.ytimg.com/vi/${escapeHtml(ytId)}/hqdefault.jpg` : '';
+      const isDone = video.status === 'done' || video.watched;
+
+      return `
+        <article class="group rounded-2xl bg-[#11141D] border ${isDone ? 'border-emerald-500/30 opacity-90' : 'border-[#23293A] hover:border-slate-700'} overflow-hidden flex flex-col justify-between transition duration-200 shadow-lg">
+          <div>
+            <div onclick="openPlayerModal('${video.id}')" class="relative h-44 bg-gradient-to-br ${meta.gradient} overflow-hidden border-b border-[#23293A]/70 cursor-pointer">
+              ${thumbUrl ? `
+                <img
+                  src="${thumbUrl}"
+                  alt="${escapeHtml(video.title)}"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/35 to-black/30"></div>
+              ` : `
+                <div class="absolute inset-0 flex items-center justify-center opacity-25">
+                  <i data-lucide="${meta.icon}" class="w-16 h-16 text-white"></i>
+                </div>
+              `}
+
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border backdrop-blur-md bg-[#090B10]/75 ${meta.badge}">
+                  <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
+                  <span>${escapeHtml(video.category)}</span>
+                </span>
+
+                <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                  <button onclick="cycleItemStatus('${video.id}')" class="p-1.5 rounded-lg border backdrop-blur-md transition ${isDone ? 'bg-emerald-500/30 border-emerald-400/50 text-emerald-200' : 'bg-[#090B10]/75 border-[#23293A] text-slate-300 hover:text-white'}" title="${isDone ? 'Watched' : 'Mark as Watched'}">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button onclick="deleteVideo('${video.id}')" class="p-1.5 rounded-lg bg-[#090B10]/75 border border-[#23293A] backdrop-blur-md text-slate-300 hover:text-rose-400 transition" title="Delete video">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-12 h-12 rounded-full bg-[#FF0033]/90 group-hover:bg-[#FF0033] text-white flex items-center justify-center shadow-xl shadow-black/50 group-hover:scale-110 transition">
+                  <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+              </div>
+
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-[11px] z-10">
+                <span class="font-semibold text-white flex items-center gap-1.5 truncate drop-shadow">
+                  <i data-lucide="tv" class="w-3.5 h-3.5 text-[#FF0033] shrink-0"></i>
+                  <span class="truncate">${escapeHtml(video.channel)}</span>
+                </span>
+                ${video.sourceReelTag ? `
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#090B10]/85 text-slate-300 border border-[#23293A] truncate max-w-[145px]" title="Source Reel">
+                    #${escapeHtml(video.sourceReelTag)}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-2">
+              <h3 onclick="openPlayerModal('${video.id}')" class="text-base font-bold text-white leading-snug group-hover:text-indigo-200 transition cursor-pointer">
+                ${escapeHtml(video.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-3">
+                ${escapeHtml(video.summary)}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 py-3.5 bg-[#0D1017] border-t border-[#23293A] flex items-center justify-between gap-2">
+            <select onchange="changeVideoCategory('${video.id}', this.value)" aria-label="Move video category" class="max-w-[130px] rounded-lg bg-[#161A26] border border-[#23293A] text-xs text-slate-300 px-2.5 py-1.5 outline-none focus:border-indigo-500 cursor-pointer">
+              ${catOptions}
+            </select>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="openPlayerModal('${video.id}')" class="px-3 py-1.5 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="play" class="w-3 h-3 text-indigo-400"></i>
+                <span>Preview</span>
+              </button>
+              <a href="${safeExternalUrl(video.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#FF0033] hover:bg-rose-600 text-white text-xs font-semibold shadow-md shadow-rose-600/20 flex items-center gap-1 transition" title="Open on YouTube">
+                <span>YT</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderBookCard(book, allCats) {
+      const meta = CATEGORY_META[book.category] || {
+        icon: 'folder-heart',
+        badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        gradient: 'from-amber-600/25 via-slate-900 to-[#161A26]'
+      };
+      const catOptions = [...new Set([...allCats, book.category])]
+        .map(c => `<option value="${escapeHtml(c)}" ${c === book.category ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+        .join('');
+      const links = buildBookLinks(book);
+      const coverUrl = book.coverUrl ? safeExternalUrl(book.coverUrl) : '';
+      const statusLabels = {
+        todo: { text: 'Want to Read', cls: 'bg-[#090B10]/80 border-[#23293A] text-slate-300 hover:text-white' },
+        in_progress: { text: 'Reading', cls: 'bg-amber-500/25 border-amber-400/50 text-amber-200' },
+        done: { text: 'Finished ✓', cls: 'bg-emerald-500/30 border-emerald-400/50 text-emerald-200' }
+      };
+      const st = statusLabels[book.status] || statusLabels.todo;
+
+      return `
+        <article class="group rounded-2xl bg-[#11141D] border ${book.status === 'done' ? 'border-emerald-500/30 opacity-90' : 'border-[#23293A] hover:border-amber-500/40'} overflow-hidden flex flex-col justify-between transition duration-200 shadow-lg">
+          <div>
+            <div onclick="openBookModal('${book.id}')" class="relative h-44 bg-gradient-to-br ${meta.gradient} overflow-hidden border-b border-[#23293A]/70 cursor-pointer flex items-center justify-center p-4">
+              ${coverUrl ? `
+                <img src="${coverUrl}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 blur-xl scale-125" />
+                <img src="${coverUrl}" alt="${escapeHtml(book.title)}" loading="lazy" onerror="this.style.display='none'" class="relative z-10 h-36 w-auto rounded-md object-cover book-spine-shadow group-hover:scale-105 transition duration-300" />
+              ` : `
+                <div class="relative z-10 h-32 w-24 rounded-md bg-gradient-to-br from-amber-900/60 via-[#161A26] to-[#090B10] border border-amber-500/30 p-2 flex flex-col justify-between book-spine-shadow">
+                  <span class="text-[9px] uppercase tracking-wider text-amber-400 font-semibold">Book</span>
+                  <span class="text-[11px] font-bold text-white leading-tight line-clamp-3">${escapeHtml(book.title)}</span>
+                  <span class="text-[9px] text-slate-400 truncate">${escapeHtml(book.channel)}</span>
+                </div>
+              `}
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/85 via-transparent to-black/25 pointer-events-none"></div>
+
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-20">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border backdrop-blur-md bg-[#090B10]/75 ${meta.badge}">
+                  <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
+                  <span>${escapeHtml(book.category)}</span>
+                </span>
+
+                <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                  <button onclick="cycleItemStatus('${book.id}')" class="px-2 py-1 rounded-lg border text-[10px] font-semibold backdrop-blur-md transition ${st.cls}" title="Click to cycle status">
+                    ${st.text}
+                  </button>
+                  <button onclick="deleteVideo('${book.id}')" class="p-1.5 rounded-lg bg-[#090B10]/75 border border-[#23293A] backdrop-blur-md text-slate-300 hover:text-rose-400 transition" title="Delete book">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-[11px] z-20">
+                <span class="font-semibold text-amber-300 flex items-center gap-1.5 truncate drop-shadow">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(book.channel)}</span>
+                </span>
+                ${book.publishYear ? `
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#090B10]/85 text-slate-300 border border-[#23293A]">
+                    ${escapeHtml(book.publishYear)}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-2">
+              <h3 onclick="openBookModal('${book.id}')" class="text-base font-bold text-white leading-snug group-hover:text-amber-300 transition cursor-pointer">
+                ${escapeHtml(book.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-3">
+                ${escapeHtml(book.summary)}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 py-3.5 bg-[#0D1017] border-t border-[#23293A] flex items-center justify-between gap-2">
+            <select onchange="changeVideoCategory('${book.id}', this.value)" aria-label="Move book category" class="max-w-[130px] rounded-lg bg-[#161A26] border border-[#23293A] text-xs text-slate-300 px-2.5 py-1.5 outline-none focus:border-amber-500 cursor-pointer">
+              ${catOptions}
+            </select>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="openBookModal('${book.id}')" class="px-3 py-1.5 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="book-open" class="w-3 h-3 text-amber-400"></i>
+                <span>Details</span>
+              </button>
+              <a href="${links.openLibrary}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold flex items-center gap-1 transition" title="Open on Open Library">
+                <span>Library</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPodcastCard(pod, allCats) {
+      const meta = CATEGORY_META[pod.category] || {
+        icon: 'folder-heart',
+        badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        gradient: 'from-emerald-600/25 via-slate-900 to-[#161A26]'
+      };
+      const catOptions = [...new Set([...allCats, pod.category])]
+        .map(c => `<option value="${escapeHtml(c)}" ${c === pod.category ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+        .join('');
+      const ytId = pod.youtubeId || extractYouTubeId(pod.youtubeUrl);
+      const thumbUrl = ytId ? `https://i.ytimg.com/vi/${escapeHtml(ytId)}/hqdefault.jpg` : '';
+      const links = buildPodcastLinks(pod);
+      const isDone = pod.status === 'done' || pod.watched;
+
+      return `
+        <article class="group rounded-2xl bg-[#11141D] border ${isDone ? 'border-emerald-500/30 opacity-90' : 'border-[#23293A] hover:border-emerald-500/40'} overflow-hidden flex flex-col justify-between transition duration-200 shadow-lg">
+          <div>
+            <div onclick="openPlayerModal('${pod.id}')" class="relative h-44 bg-gradient-to-br ${meta.gradient} overflow-hidden border-b border-[#23293A]/70 cursor-pointer">
+              ${thumbUrl ? `
+                <img src="${thumbUrl}" alt="${escapeHtml(pod.title)}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-300" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#090B10] via-[#090B10]/35 to-black/30"></div>
+              ` : `
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-950/60 via-[#161A26] to-[#090B10]">
+                  <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="headphones" class="w-7 h-7"></i>
+                  </div>
+                  <span class="text-[11px] font-mono text-emerald-300/80">Podcast Episode</span>
+                </div>
+              `}
+
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border backdrop-blur-md bg-[#090B10]/75 ${meta.badge}">
+                  <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
+                  <span>${escapeHtml(pod.category)}</span>
+                </span>
+
+                <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                  <button onclick="cycleItemStatus('${pod.id}')" class="px-2 py-1 rounded-lg border text-[10px] font-semibold backdrop-blur-md transition ${isDone ? 'bg-emerald-500/30 border-emerald-400/50 text-emerald-200' : 'bg-[#090B10]/75 border-[#23293A] text-slate-300 hover:text-white'}" title="Toggle Listened Status">
+                    ${isDone ? 'Listened ✓' : 'To Listen'}
+                  </button>
+                  <button onclick="deleteVideo('${pod.id}')" class="p-1.5 rounded-lg bg-[#090B10]/75 border border-[#23293A] backdrop-blur-md text-slate-300 hover:text-rose-400 transition" title="Delete podcast">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-[11px] z-10">
+                <span class="font-semibold text-emerald-300 flex items-center gap-1.5 truncate drop-shadow">
+                  <i data-lucide="mic" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(pod.channel)}</span>
+                </span>
+                ${pod.sourceReelTag ? `
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#090B10]/85 text-slate-300 border border-[#23293A] truncate max-w-[145px]">
+                    #${escapeHtml(pod.sourceReelTag)}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-2">
+              <h3 onclick="openPlayerModal('${pod.id}')" class="text-base font-bold text-white leading-snug group-hover:text-emerald-300 transition cursor-pointer">
+                ${escapeHtml(pod.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed line-clamp-3">
+                ${escapeHtml(pod.summary)}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 py-3.5 bg-[#0D1017] border-t border-[#23293A] flex items-center justify-between gap-2">
+            <select onchange="changeVideoCategory('${pod.id}', this.value)" aria-label="Move podcast category" class="max-w-[125px] rounded-lg bg-[#161A26] border border-[#23293A] text-xs text-slate-300 px-2 py-1.5 outline-none focus:border-emerald-500 cursor-pointer">
+              ${catOptions}
+            </select>
+
+            <div class="flex items-center gap-1.5">
+              ${ytId ? `
+                <button onclick="openPlayerModal('${pod.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-200 text-xs font-semibold flex items-center gap-1 transition">
+                  <i data-lucide="play" class="w-3 h-3 text-emerald-400"></i>
+                  <span>Play</span>
+                </button>
+              ` : ''}
+              <a href="${links.spotify}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold flex items-center gap-1 transition" title="Find on Spotify">
+                <span>Spotify</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+              <a href="${links.apple}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-[#161A26] hover:bg-[#1E2434] border border-[#23293A] text-slate-200 text-xs font-semibold transition" title="Find on Apple Podcasts">
+                Apple ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 10. UTILITIES & TOAST NOTIFICATIONS
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-[#161A26] border-emerald-500/40 text-emerald-200',
+        warning: 'bg-[#161A26] border-amber-500/40 text-amber-200',
+        error: 'bg-[#161A26] border-rose-500/40 text-rose-200',
+        info: 'bg-[#161A26] border-indigo-500/40 text-slate-200'
+      };
+
+      const icons = {
+        success: 'check-circle-2',
+        warning: 'alert-triangle',
+        error: 'x-circle',
+        info: 'info'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined || str === '') return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeJs(str) {
+      if (!str) return '';
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function setupDragAndDrop() {
+      const zones = [
+        { id: 'video-dropzone', type: 'video' },
+        { id: 'image-dropzone', type: 'image' }
+      ];
+      zones.forEach(({ id, type }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          el.classList.add('border-indigo-500', 'bg-[#161A26]/60');
+        });
+        el.addEventListener('dragleave', () => {
+          el.classList.remove('border-indigo-500', 'bg-[#161A26]/60');
+        });
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          el.classList.remove('border-indigo-500', 'bg-[#161A26]/60');
+          const file = e.dataTransfer?.files?.[0];
+          if (file) {
+            handleFileSelect({ target: { files: [file], value: '' } }, type);
+          }
+        });
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePlayerModal();
+        closeBookModal();
+        closeCategoryModal();
+        closeManualModal();
+        closeApiKeyModal();
+        closeBackupModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      setupDragAndDrop();
+      updateApiKeyIndicator();
+      initStorage();
+    });
+  </script>
+</body>
+</html>
