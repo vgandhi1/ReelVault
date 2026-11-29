@@ -1,0 +1,383 @@
+{
+  "version": "2026.11-v4",
+  "exercises": [
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "gym",
+      "title": "Incline Dumbbell Press (30° Upper Chest Focus)",
+      "channel": "Evidence-Based Hypertrophy",
+      "category": "Gym Fitness",
+      "summary": "Gold-standard upper-chest and front-delt compound lift delivering a deep stretch, safer shoulder mechanics, and balanced left-right strength.",
+      "sourceReelTag": "Push Day Staple",
+      "tags": ["push-day", "chest", "hypertrophy", "dumbbells"],
+      "targetArea": "Upper Chest, Front Delts & Triceps",
+      "difficulty": "intermediate",
+      "equipment": ["Adjustable Bench (30°)", "Dumbbells"],
+      "sets": 3,
+      "repsOrDuration": "8–12 reps",
+      "restSeconds": 90,
+      "frequency": "2x per week (Push Day)",
+      "scheduleDays": ["Mon", "Thu"],
+      "steps": [
+        "Set the bench to 30 degrees, plant feet firmly, and retract your shoulder blades into the pad.",
+        "Lower the dumbbells under a controlled 3-second eccentric until they reach outer upper-chest level.",
+        "Pause for 0.5 seconds in the stretch, then press up in a slight arc without clanking bells together."
+      ],
+      "formCues": [
+        "Tuck elbows at ~45 degrees rather than flaring straight out at 90 degrees.",
+        "Keep wrists stacked directly over elbows throughout the press."
+      ],
+      "cautionNote": "Warm up rotator cuffs with light band pull-aparts first; stop if sharp anterior shoulder pain occurs.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=Jeff+Nippard+incline+dumbbell+press+technique",
+      "status": "in_progress",
+      "favorite": true,
+      "personalRating": 5,
+      "ageOffsetMs": 120000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "gym",
+      "title": "Chest-Supported Dumbbell or Machine Row",
+      "channel": "Evidence-Based Hypertrophy",
+      "category": "Gym Fitness",
+      "summary": "High-stability upper-back builder that eliminates lower-back fatigue so you can cleanly load lats, rhomboids, and mid-traps for strong posture.",
+      "sourceReelTag": "Pull Day Staple",
+      "tags": ["pull-day", "back", "posture", "hypertrophy"],
+      "targetArea": "Mid-Back, Lats & Rear Delts",
+      "difficulty": "beginner",
+      "equipment": ["Incline Bench / Row Machine", "Dumbbells"],
+      "sets": 3,
+      "repsOrDuration": "10–12 reps",
+      "restSeconds": 90,
+      "frequency": "2x per week (Pull Day)",
+      "scheduleDays": ["Tue", "Fri"],
+      "steps": [
+        "Brace your chest flat against the pad with arms hanging fully extended for a protraction stretch.",
+        "Drive elbows back toward your hips (lats) or slightly wider (upper back) while keeping chest glued to pad.",
+        "Squeeze shoulder blades for 1 second at the top, then lower slowly for 2–3 seconds."
+      ],
+      "formCues": [
+        "Think of your hands as hooks—pull with your elbows, not your biceps.",
+        "Avoid craning your neck upward; keep gaze neutral."
+      ],
+      "cautionNote": "Do not use momentum to heave your chest off the bench.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=chest+supported+row+proper+form+hypertrophy",
+      "status": "in_progress",
+      "ageOffsetMs": 110000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "gym",
+      "title": "Romanian Deadlift (RDL) — Posterior Chain Strength",
+      "channel": "Strength & Mobility Vault",
+      "category": "Gym Fitness",
+      "summary": "Foundational hip-hinge movement strengthening hamstrings, glutes, and spinal erectors while improving athletic durability.",
+      "sourceReelTag": "Leg Day Essential",
+      "tags": ["leg-day", "hamstrings", "glutes", "hip-hinge"],
+      "targetArea": "Hamstrings, Glutes & Lower Back",
+      "difficulty": "intermediate",
+      "equipment": ["Barbell or Dumbbells"],
+      "sets": 3,
+      "repsOrDuration": "8–10 reps",
+      "restSeconds": 120,
+      "frequency": "1–2x per week (Leg Day)",
+      "scheduleDays": ["Wed", "Sat"],
+      "steps": [
+        "Stand hip-width with soft knees (15° bend), brace your core, and keep weights grazing your thighs.",
+        "Push hips straight back as if closing a car door until you feel a deep hamstring stretch (usually mid-shin).",
+        "Drive hips forward explosively to stand tall, squeezing glutes without hyperextending the lower back."
+      ],
+      "formCues": [
+        "Stop descending the moment your hips stop moving backward.",
+        "Keep lats engaged ('protect your armpits') so the bar stays close to your legs."
+      ],
+      "cautionNote": "Never round the lumbar spine under load; start light to master the hip hinge.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=romanian+deadlift+rdl+proper+form+guide",
+      "status": "todo",
+      "ageOffsetMs": 100000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "gym",
+      "title": "Bulgarian Split Squat — Unilateral Leg & Glute Builder",
+      "channel": "Strength & Mobility Vault",
+      "category": "Gym Fitness",
+      "summary": "Single-leg powerhouse that builds quad and glute hypertrophy, corrects left-right imbalances, and challenges hip stability with lighter spine load.",
+      "sourceReelTag": "Leg Day Finisher",
+      "tags": ["leg-day", "quads", "glutes", "unilateral"],
+      "targetArea": "Quads, Glutes & Hip Stabilizers",
+      "difficulty": "intermediate",
+      "equipment": ["Bench", "Dumbbells (or Bodyweight)"],
+      "sets": 3,
+      "repsOrDuration": "8–10 reps / leg",
+      "restSeconds": 90,
+      "frequency": "1–2x per week",
+      "scheduleDays": ["Wed"],
+      "steps": [
+        "Place rear laces on a knee-height bench and hop front foot forward into a comfortable stance.",
+        "Drop rear knee smoothly toward the floor with a slight forward torso lean (more glute) or upright torso (more quad).",
+        "Drive through your entire front foot to return to standing."
+      ],
+      "formCues": [
+        "Keep front knee tracking smoothly over your middle toes—no inward collapse.",
+        "Avoid placing your back foot on a bench that is too high."
+      ],
+      "cautionNote": "Start bodyweight for 1–2 sessions to dial in foot distance and balance.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=bulgarian+split+squat+setup+and+form",
+      "status": "todo",
+      "ageOffsetMs": 90000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "gym",
+      "title": "Cable Face Pulls — Shoulder Health & Anti-Slouch",
+      "channel": "Physio & Lifting Reels",
+      "category": "Gym Fitness",
+      "summary": "Essential prehab and posture exercise targeting rear delts and external rotators to counteract desk hunching and heavy pressing.",
+      "sourceReelTag": "Posture & Prehab",
+      "tags": ["shoulders", "posture", "prehab", "cable"],
+      "targetArea": "Rear Delts, Rotator Cuff & Mid-Traps",
+      "difficulty": "beginner",
+      "equipment": ["Cable Machine + Rope Attachment (or Resistance Band)"],
+      "sets": 3,
+      "repsOrDuration": "15–20 reps",
+      "restSeconds": 60,
+      "frequency": "2–3x per week",
+      "scheduleDays": ["Mon", "Thu"],
+      "steps": [
+        "Set the rope attachment at upper-chest to eye level and grab with thumbs pointing back toward you.",
+        "Pull the rope apart toward your forehead/ears while externally rotating so knuckles finish behind elbows.",
+        "Hold the peak contraction for 1 full second, then return under control."
+      ],
+      "formCues": [
+        "Finish in a 'double biceps' pose—hands should beat elbows backward.",
+        "Use moderate weight; ego lifting shifts work to the lower back."
+      ],
+      "cautionNote": "Keep ribcage down so you don't arch your lower back on each rep.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=athlean+x+face+pulls+proper+form",
+      "status": "todo",
+      "ageOffsetMs": 80000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "gym",
+      "title": "Dead Bug & Slow Plank Core Stability Circuit",
+      "channel": "Functional Core Vault",
+      "category": "Gym Fitness",
+      "summary": "Spine-safe deep transverse abdominis circuit that improves bracing for compound lifts and relieves lower-back stiffness.",
+      "sourceReelTag": "Daily Core Routine",
+      "tags": ["core", "abs", "spine-safe", "bodyweight"],
+      "targetArea": "Deep Core & Anti-Extension Stability",
+      "difficulty": "beginner",
+      "equipment": ["Exercise Mat (Bodyweight)"],
+      "sets": 3,
+      "repsOrDuration": "10 slow reps/side + 30s plank",
+      "restSeconds": 45,
+      "frequency": "3x per week",
+      "scheduleDays": ["Mon", "Wed", "Fri"],
+      "steps": [
+        "Lie on your back, press your lower back gently flat into the floor, arms straight up and knees at 90°.",
+        "Exhale fully as you slowly extend opposite arm and leg until hovering 2 inches above the floor.",
+        "Return smoothly without letting your lower back arch off the mat, then follow with a 30s RKC plank."
+      ],
+      "formCues": [
+        "Slow exhalation engages the deep core far better than rushing reps.",
+        "Only lower your leg as far as you can keep your lower back flat."
+      ],
+      "cautionNote": "Stop if you feel hip-flexor pinching or lower-back arching—shorten range of motion first.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=dead+bug+exercise+proper+form+core",
+      "status": "todo",
+      "ageOffsetMs": 70000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "hair_scalp",
+      "title": "4-Minute Standardized Scalp Pinch & Stretch Massage",
+      "channel": "Scalp Circulation Research",
+      "category": "Hair & Scalp Exercises",
+      "summary": "Inspired by clinical standardized scalp massage protocols—uses gentle mechanical stretching of the scalp skin (galea) to reduce scalp tension and boost local micro-circulation.",
+      "sourceReelTag": "Daily Hair Exercise",
+      "tags": ["scalp-massage", "blood-flow", "hair-thickness", "daily"],
+      "targetArea": "Crown, Temples & Scalp Galea",
+      "difficulty": "beginner",
+      "equipment": ["Hands Only (Clean Fingertips)"],
+      "sets": 1,
+      "repsOrDuration": "4 mins continuous",
+      "restSeconds": 0,
+      "frequency": "Daily (Evening)",
+      "scheduleDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "steps": [
+        "Place finger pads firmly on your scalp (do NOT slide over hair or scratch with nails).",
+        "Move the actual scalp skin in slow circular motions for 1 minute across temples and hairline.",
+        "Gently press two palms/fingers toward each other to create a soft scalp 'pinch' and hold 3 seconds across the crown (2 minutes).",
+        "Finish with 1 minute of slow stretching along the nape and behind the ears."
+      ],
+      "formCues": [
+        "Move the scalp tissue over the skull—avoid rubbing hair shafts back and forth to prevent friction breakage.",
+        "Use firm yet comfortable pressure (zero pain)."
+      ],
+      "cautionNote": "Consistency over 12–24 weeks matters most; avoid doing aggressively on wet, fragile hair.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=standardized+scalp+massage+hair+thickness+technique",
+      "status": "in_progress",
+      "favorite": true,
+      "personalRating": 5,
+      "ageOffsetMs": 60000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "hair_scalp",
+      "title": "Gentle Inversion Forward-Fold Scalp Circulation Drill",
+      "channel": "Holistic Hair Fitness",
+      "category": "Hair & Scalp Exercises",
+      "summary": "Safe seated or standing forward-fold tilt paired with fingertip scalp massage to encourage cranial blood flow without risky full headstands.",
+      "sourceReelTag": "Inversion Hair Flow",
+      "tags": ["inversion", "circulation", "hair-exercise", "mobility"],
+      "targetArea": "Scalp Circulation & Hamstring/Spine Release",
+      "difficulty": "beginner",
+      "equipment": ["Chair or Yoga Mat"],
+      "sets": 1,
+      "repsOrDuration": "3 mins",
+      "restSeconds": 60,
+      "frequency": "3x per week",
+      "scheduleDays": ["Mon", "Wed", "Fri"],
+      "steps": [
+        "Sit comfortably on the edge of a chair (or lie with head slightly tilted off a bed edge).",
+        "Fold gently forward so your head is slightly below heart level while breathing smoothly through your nose.",
+        "Perform light circular fingertip massage across crown and temples for 2–3 minutes.",
+        "Rise VERY slowly (pause halfway for 10 seconds) so blood pressure equalizes smoothly."
+      ],
+      "formCues": [
+        "Keep breathing steady—never hold your breath while inverted.",
+        "Come up slowly to avoid lightheadedness."
+      ],
+      "cautionNote": "Skip inversions if you have high blood pressure, glaucoma, ear infections, neck injury, or feel dizzy.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=safe+inversion+method+scalp+massage",
+      "status": "todo",
+      "ageOffsetMs": 55000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "hair_scalp",
+      "title": "Neck Decompression, Chin Tucks & Upper Trap Release",
+      "channel": "Posture & Blood-Flow Lab",
+      "category": "Hair & Scalp Exercises",
+      "summary": "Releases tight suboccipital and neck muscles caused by screens—improving upper cervical mobility, tension headaches, and smooth blood flow up to the scalp.",
+      "sourceReelTag": "Desk Reset for Scalp",
+      "tags": ["neck-mobility", "tension-relief", "posture", "daily"],
+      "targetArea": "Suboccipitals, Neck & Upper Trapezius",
+      "difficulty": "beginner",
+      "equipment": ["None (Seated or Standing)"],
+      "sets": 2,
+      "repsOrDuration": "8 slow reps + 30s side stretch",
+      "restSeconds": 30,
+      "frequency": "Daily (Mid-day or Evening)",
+      "scheduleDays": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      "steps": [
+        "Sit tall and perform 8 slow chin tucks (glide chin straight back like making a double chin, hold 3 seconds).",
+        "Drop right ear gently toward right shoulder while keeping left shoulder depressed for 30 seconds; switch sides.",
+        "Finish with 5 slow shoulder rolls backward to open the chest and collarbone."
+      ],
+      "formCues": [
+        "Never force neck circles backward—use gentle linear glides and side stretches.",
+        "Relax your jaw and tongue off the roof of your mouth while stretching."
+      ],
+      "cautionNote": "Stop immediately if you feel tingling, numbness, or sharp cervical pain.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=chin+tucks+suboccipital+release+neck+tension",
+      "status": "in_progress",
+      "ageOffsetMs": 50000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "hair_scalp",
+      "title": "Balayam (Fingernail Rubbing) Mindful Micro-Routine",
+      "channel": "Traditional Wellness Reels",
+      "category": "Hair & Scalp Exercises",
+      "summary": "Classic 5-minute rhythmic fingernail-rubbing drill paired with calm nasal breathing—popular as a zero-equipment mindfulness habit while reading or watching talks.",
+      "sourceReelTag": "Traditional Hair Exercise",
+      "tags": ["balayam", "acupressure", "zero-equipment", "daily"],
+      "targetArea": "Finger Nerve Endings & Relaxation",
+      "difficulty": "beginner",
+      "equipment": ["None"],
+      "sets": 2,
+      "repsOrDuration": "5 mins",
+      "restSeconds": 0,
+      "frequency": "Daily (Empty stomach or evening)",
+      "scheduleDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "steps": [
+        "Curl the four fingers of both hands inward so the nails face each other, keeping thumbs relaxed and apart.",
+        "Briskly yet lightly rub the nails of both hands against each other in smooth vertical strokes.",
+        "Maintain slow, relaxed nasal breathing for 5 minutes."
+      ],
+      "formCues": [
+        "Exclude the thumbs and keep shoulders dropped and relaxed.",
+        "Treat it as a calm consistency ritual alongside nutrition and scalp care."
+      ],
+      "cautionNote": "Evidence is traditional/anecdotal rather than clinical—pair with good protein, iron/vitamin levels, and gentle scalp care.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=balayam+yoga+nail+rubbing+technique",
+      "status": "todo",
+      "ageOffsetMs": 45000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "hair_scalp",
+      "title": "Anulom Vilom & Box Breathing (Cortisol & Hair-Fall Reset)",
+      "channel": "Stress & Recovery Science",
+      "category": "Hair & Scalp Exercises",
+      "summary": "Chronic stress elevates cortisol, a top trigger for telogen effluvium (shedding). Five minutes of alternate-nostril or 4-4-4-4 box breathing shifts your nervous system into recovery mode.",
+      "sourceReelTag": "Anti-Stress Hair Protocol",
+      "tags": ["pranayama", "cortisol", "stress-relief", "breathing"],
+      "targetArea": "Autonomic Nervous System & Cortisol Downregulation",
+      "difficulty": "beginner",
+      "equipment": ["Quiet Seat"],
+      "sets": 1,
+      "repsOrDuration": "5–8 mins",
+      "restSeconds": 0,
+      "frequency": "Daily (Morning or Pre-sleep)",
+      "scheduleDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "steps": [
+        "Sit upright with relaxed shoulders and close your eyes.",
+        "Inhale slowly through the left nostril for 4 seconds, gently close both for 2 seconds, exhale through the right nostril for 6 seconds.",
+        "Inhale right (4s), switch, exhale left (6s). Repeat smoothly for 5–8 minutes."
+      ],
+      "formCues": [
+        "Extending the exhale longer than the inhale activates the vagus nerve fastest.",
+        "Keep facial muscles and forehead completely unfurrowed."
+      ],
+      "cautionNote": "Breathe comfortably without forcing breath holds if you feel lightheaded.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=anulom+vilom+breathing+stress+reduction",
+      "status": "todo",
+      "ageOffsetMs": 40000
+    },
+    {
+      "mediaType": "exercise",
+      "exerciseDomain": "hair_scalp",
+      "title": "Pre-Sleep Finger-Pad Scalp Tapping & Temple Unwind",
+      "channel": "Evening Scalp Ritual",
+      "category": "Hair & Scalp Exercises",
+      "summary": "Light rhythmic finger-pad percussion across the scalp followed by temple circular release—melts jaw/brow tightness and primes deeper sleep.",
+      "sourceReelTag": "Evening Scalp Unwind",
+      "tags": ["scalp-tapping", "sleep", "relaxation", "temples"],
+      "targetArea": "Temples, Forehead Line & Crown",
+      "difficulty": "beginner",
+      "equipment": ["Hands Only"],
+      "sets": 2,
+      "repsOrDuration": "3 mins",
+      "restSeconds": 15,
+      "frequency": "Daily before bed",
+      "scheduleDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "steps": [
+        "Using relaxed wrists, gently tap all ten finger pads like light raindrops from hairline back to crown for 90 seconds.",
+        "Press index and middle fingers softly onto temples and trace 10 slow backward circles.",
+        "Finish by lightly sweeping fingertips from brow center outward toward ears 5 times."
+      ],
+      "formCues": [
+        "Keep tapping feather-light and rhythmic—never harsh.",
+        "Pair with 3 slow sighing exhales to release jaw tension."
+      ],
+      "cautionNote": "Keep nails trimmed smooth so finger pads do all the contact.",
+      "youtubeUrl": "https://www.youtube.com/results?search_query=scalp+tapping+massage+relaxation+circulation",
+      "status": "todo",
+      "ageOffsetMs": 35000
+    }
+  ]
+}

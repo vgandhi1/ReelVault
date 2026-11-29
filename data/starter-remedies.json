@@ -1,0 +1,391 @@
+{
+  "version": "2026.11-v4",
+  "remedies": [
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "hair",
+      "title": "Rosemary & Pumpkin Seed Oil Scalp Growth Serum",
+      "channel": "Curated DIY Hair Care",
+      "category": "Hair Remedies",
+      "summary": "Lightweight botanical pre-wash scalp oil combining diluted rosemary essential oil with cold-pressed pumpkin seed and jojoba oils to support scalp circulation and fuller-feeling hair.",
+      "sourceReelTag": "Latest Hair Growth DIY",
+      "tags": ["hair-fall", "density", "pre-wash", "scalp-care"],
+      "concerns": ["Hair thinning", "Excess shedding", "Dry scalp"],
+      "suitableFor": ["Normal scalp", "Dry scalp", "Thinning hair"],
+      "avoidIf": ["Essential oil sensitivity", "Active scalp dermatitis"],
+      "ingredients": [
+        { "name": "Cold-pressed Jojoba Oil", "amount": "2 tbsp" },
+        { "name": "Cold-pressed Pumpkin Seed Oil", "amount": "1 tbsp" },
+        { "name": "Rosemary Essential Oil", "amount": "4–5 drops" }
+      ],
+      "steps": [
+        "Mix jojoba and pumpkin seed carrier oils in a clean glass dropper bottle.",
+        "Add 4–5 drops of rosemary essential oil (strictly diluted under 2%) and swirl gently.",
+        "Part hair in sections, apply drops directly to scalp, and massage with fingertips for 5 minutes.",
+        "Leave on for 45–60 minutes, then cleanse thoroughly with a gentle sulfate-free shampoo."
+      ],
+      "prepTimeMin": 5,
+      "applicationTimeMin": 45,
+      "frequency": "2x per week",
+      "bestTime": "Evening / Pre-wash",
+      "patchTestRequired": true,
+      "safetyNote": "Never apply undiluted rosemary essential oil directly to the scalp. Patch-test behind your ear 24 hours before first use.",
+      "status": "in_progress",
+      "favorite": true,
+      "personalRating": 5,
+      "ageOffsetMs": 180000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "hair",
+      "title": "Fenugreek (Methi) & Aloe Vera Strengthening Hair Mask",
+      "channel": "Traditional Botanical Hair Lab",
+      "category": "Hair Remedies",
+      "summary": "Protein- and nicotinic-acid-rich soaked fenugreek paste blended with soothing aloe gel to reduce breakage, calm scalp flakiness, and add natural slip.",
+      "sourceReelTag": "Anti-Hairfall DIY",
+      "tags": ["methi", "aloe-vera", "hair-fall", "frizz"],
+      "concerns": ["Breakage", "Frizz", "Dryness"],
+      "suitableFor": ["Dry hair", "Wavy/Curly hair", "Flaky scalp"],
+      "avoidIf": ["Legume/fenugreek allergy", "Protein-overloaded low-porosity hair"],
+      "ingredients": [
+        { "name": "Fenugreek (Methi) Seeds (soaked overnight)", "amount": "2 tbsp" },
+        { "name": "Fresh or Pure Aloe Vera Gel", "amount": "3 tbsp" },
+        { "name": "Warm Water (for blending)", "amount": "3–4 tbsp" }
+      ],
+      "steps": [
+        "Soak fenugreek seeds overnight in filtered water until plump and soft.",
+        "Blend soaked seeds with aloe vera gel and a splash of soaking water until completely smooth (strain through muslin cloth to avoid residue).",
+        "Apply from roots to mid-lengths on slightly damp hair and cover with a shower cap.",
+        "Leave for 25–30 minutes, then rinse thoroughly with lukewarm water and mild cleanser."
+      ],
+      "prepTimeMin": 10,
+      "applicationTimeMin": 30,
+      "frequency": "1x per week",
+      "bestTime": "Weekend wash day",
+      "patchTestRequired": true,
+      "safetyNote": "Strain paste through a fine sieve or cloth so tiny fenugreek particles rinse out effortlessly.",
+      "status": "todo",
+      "ageOffsetMs": 170000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "hair",
+      "title": "Fermented Rice Water Shine & Elasticity Rinse",
+      "channel": "Latest Haircare Reels",
+      "category": "Hair Remedies",
+      "summary": "Inositol-rich mild rice water rinse used post-shampoo to smooth the hair cuticle, boost mirror shine, and improve strand elasticity without heavy buildup.",
+      "sourceReelTag": "Viral Rice Water Rinse",
+      "tags": ["rice-water", "shine", "cuticle", "rinse"],
+      "concerns": ["Dull hair", "Weak strands", "Rough cuticles"],
+      "suitableFor": ["Medium/high porosity hair", "Dull hair"],
+      "avoidIf": ["Very protein-sensitive hair (limit to 1x every 2 weeks)"],
+      "ingredients": [
+        { "name": "Organic White or Brown Rice (rinsed clean)", "amount": "1/2 cup" },
+        { "name": "Filtered Water", "amount": "2 cups" },
+        { "name": "Optional: Fresh Orange Peel strip (for scent)", "amount": "1 strip" }
+      ],
+      "steps": [
+        "Rinse the rice once to remove dust, then soak in 2 cups of filtered water for 30–60 minutes (or ferment 12–24 hours at room temp and refrigerate).",
+        "Strain the cloudy liquid into a spray bottle or pouring cup and dilute 1:1 with plain water if fermented.",
+        "After shampooing, pour evenly over hair and massage gently into lengths.",
+        "Wait 10–15 minutes, rinse completely with cool water, and follow with a hydrating conditioner."
+      ],
+      "prepTimeMin": 10,
+      "applicationTimeMin": 15,
+      "frequency": "1x per week",
+      "bestTime": "Post-shampoo shower",
+      "patchTestRequired": false,
+      "safetyNote": "Always follow with a moisturizing conditioner; overusing protein rinses can make hair feel stiff.",
+      "status": "todo",
+      "ageOffsetMs": 160000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "hair",
+      "title": "Amla, Curry Leaf & Coconut Root Nourishing Infusion",
+      "channel": "Ayurvedic Hair Care Vault",
+      "category": "Hair Remedies",
+      "summary": "Slow-infused herbal oil rich in vitamin C and antioxidants from amla and fresh curry leaves to condition roots and protect hair shafts from hygral fatigue.",
+      "sourceReelTag": "Herbal Hair Oil DIY",
+      "tags": ["amla", "curry-leaves", "ayurvedic", "oiling"],
+      "concerns": ["Dry ends", "Weak roots", "Premature dullness"],
+      "suitableFor": ["Normal to dry hair", "Coarse hair"],
+      "avoidIf": ["Very oily/acne-prone hairline (apply to mid-lengths only)"],
+      "ingredients": [
+        { "name": "Virgin Cold-Pressed Coconut Oil", "amount": "1/2 cup" },
+        { "name": "Fresh Curry Leaves (washed & patted dry)", "amount": "15–20 leaves" },
+        { "name": "Dried Amla Pieces or Powder", "amount": "2 tbsp" }
+      ],
+      "steps": [
+        "Ensure curry leaves are completely dry to prevent splattering.",
+        "Warm coconut oil on the lowest flame (or double boiler), add curry leaves and amla, and infuse gently for 10–12 minutes until leaves crisp without burning.",
+        "Let cool completely, strain through fine mesh into an amber glass jar.",
+        "Massage 1–2 teaspoons into scalp and lengths 1 hour before washing."
+      ],
+      "prepTimeMin": 15,
+      "applicationTimeMin": 60,
+      "frequency": "1–2x per week",
+      "bestTime": "Pre-wash evening",
+      "patchTestRequired": true,
+      "safetyNote": "Keep heat very low to avoid scorching herbs; store strained oil in a cool dry spot for up to 6 weeks.",
+      "status": "todo",
+      "ageOffsetMs": 150000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "hair",
+      "title": "Green Tea & Diluted ACV Scalp Clarifying Rinse",
+      "channel": "Scalp Microbiome DIY",
+      "category": "Hair Remedies",
+      "summary": "Antioxidant EGCG from brewed green tea paired with gently diluted apple cider vinegar to remove product buildup, soothe itchy scalps, and restore optimal pH.",
+      "sourceReelTag": "Scalp Detox DIY",
+      "tags": ["scalp-detox", "dandruff", "green-tea", "acv"],
+      "concerns": ["Oily scalp", "Product buildup", "Mild flaking"],
+      "suitableFor": ["Oily scalp", "Buildup-prone hair"],
+      "avoidIf": ["Open scalp scratches", "Freshly color-treated hair"],
+      "ingredients": [
+        { "name": "Brewed & Cooled Green Tea", "amount": "1 cup" },
+        { "name": "Raw Unfiltered Apple Cider Vinegar", "amount": "1 tbsp" },
+        { "name": "Cool Filtered Water", "amount": "1 cup" }
+      ],
+      "steps": [
+        "Steep 1 green tea bag in hot water for 5 minutes and let cool completely.",
+        "Stir in 1 tbsp apple cider vinegar and 1 cup cool water (never use ACV undiluted).",
+        "After shampooing, pour slowly over scalp while tilting head back to avoid eyes.",
+        "Let sit 3 minutes, then rinse cleanly with cool water."
+      ],
+      "prepTimeMin": 8,
+      "applicationTimeMin": 3,
+      "frequency": "1x every 10–14 days",
+      "bestTime": "Clarifying wash day",
+      "patchTestRequired": true,
+      "safetyNote": "Keep strictly away from eyes and never exceed a 1:10 vinegar-to-water ratio.",
+      "status": "todo",
+      "ageOffsetMs": 140000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "hair",
+      "title": "Hibiscus & Plain Yogurt Deep Conditioning Mask",
+      "channel": "Botanical Moisture DIY",
+      "category": "Hair Remedies",
+      "summary": "Natural mucilage from hibiscus petals and gentle lactic acid from yogurt soften dry strands, restore bounce, and calm dry scalp tightness.",
+      "sourceReelTag": "Soft Hair Mask DIY",
+      "tags": ["hibiscus", "yogurt", "deep-condition", "dry-hair"],
+      "concerns": ["Dryness", "Rough texture", "Heat damage"],
+      "suitableFor": ["Dry hair", "Frizzy hair", "Curly/Wavy hair"],
+      "avoidIf": ["Dairy sensitivity (swap yogurt for coconut cream)"],
+      "ingredients": [
+        { "name": "Fresh Hibiscus Petals (or 2 tbsp hibiscus powder)", "amount": "6–8 petals" },
+        { "name": "Plain Unsweetened Yogurt", "amount": "4 tbsp" },
+        { "name": "Raw Honey", "amount": "1 tsp" }
+      ],
+      "steps": [
+        "Blend hibiscus petals with yogurt and honey until silky smooth.",
+        "Apply generously to damp hair from mid-lengths to ends (and lightly on scalp).",
+        "Leave on for 25 minutes under a warm towel or shower cap.",
+        "Rinse with cool-to-lukewarm water and shampoo gently."
+      ],
+      "prepTimeMin": 7,
+      "applicationTimeMin": 25,
+      "frequency": "1x per week",
+      "bestTime": "Sunday reset",
+      "patchTestRequired": true,
+      "safetyNote": "Hibiscus can faintly tint very light/bleached hair—rinse thoroughly with cool water.",
+      "status": "todo",
+      "ageOffsetMs": 130000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "face",
+      "title": "Raw Honey & Colloidal Oat Barrier-Repair Face Mask",
+      "channel": "Gentle Skincare DIY",
+      "category": "Face & Skin",
+      "summary": "Ultra-calming humectant mask using finely ground oats (beta-glucan) and raw honey to soothe irritation, lock in hydration, and leave skin plump without stripping.",
+      "sourceReelTag": "Barrier Repair DIY",
+      "tags": ["oats", "raw-honey", "hydration", "sensitive-safe"],
+      "concerns": ["Redness", "Dehydration", "Compromised skin barrier"],
+      "suitableFor": ["Dry skin", "Sensitive skin", "Combination skin", "Normal skin"],
+      "avoidIf": ["Pollen or bee-product allergy"],
+      "ingredients": [
+        { "name": "Finely Ground Rolled Oats (Colloidal Oat)", "amount": "1.5 tbsp" },
+        { "name": "Raw Unpasteurized Honey", "amount": "1 tbsp" },
+        { "name": "Warm Water or Rosewater", "amount": "1–2 tsp" }
+      ],
+      "steps": [
+        "Grind plain rolled oats into a fine powder and mix with warm water/rosewater to form a creamy paste.",
+        "Fold in raw honey until smooth and spreadable.",
+        "Apply an even layer to freshly cleansed, slightly damp skin avoiding the immediate eye contour.",
+        "Relax for 15 minutes, then rinse gently with lukewarm water and seal with your moisturizer."
+      ],
+      "prepTimeMin": 5,
+      "applicationTimeMin": 15,
+      "frequency": "2x per week",
+      "bestTime": "Evening wind-down",
+      "patchTestRequired": true,
+      "safetyNote": "Do not scrub aggressively when rinsing—let lukewarm water dissolve the oat paste smoothly.",
+      "status": "in_progress",
+      "favorite": true,
+      "personalRating": 5,
+      "ageOffsetMs": 120000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "face",
+      "title": "Rice Flour, Yogurt & Kasturi Turmeric Glow Pack",
+      "channel": "Glass Skin DIY Vault",
+      "category": "Face & Skin",
+      "summary": "Gentle lactic-acid brightening mask combining fine rice flour, plain yogurt, and a tiny pinch of non-staining wild turmeric (kasturi manjal) for smoother, brighter-looking tone.",
+      "sourceReelTag": "Glass Skin Glow DIY",
+      "tags": ["rice-flour", "turmeric", "glow", "brightening"],
+      "concerns": ["Dullness", "Uneven tone", "Mild texture"],
+      "suitableFor": ["Normal skin", "Oily skin", "Combination skin"],
+      "avoidIf": ["Active broken acne", "Dairy allergy", "Highly reactive skin"],
+      "ingredients": [
+        { "name": "Super-Fine Rice Flour", "amount": "1 tbsp" },
+        { "name": "Plain Unsweetened Yogurt", "amount": "1.5 tbsp" },
+        { "name": "Kasturi (Wild) Turmeric Powder", "amount": "1 tiny pinch" }
+      ],
+      "steps": [
+        "Whisk super-fine rice flour, yogurt, and a pinch of kasturi turmeric into a smooth cream.",
+        "Apply a thin even layer over clean face and neck.",
+        "Leave on for 10–12 minutes (rinse before it cracks completely dry).",
+        "Rinse gently with cool water, pat dry, and apply moisturizer + sunscreen the next morning."
+      ],
+      "prepTimeMin": 4,
+      "applicationTimeMin": 12,
+      "frequency": "1x per week",
+      "bestTime": "Evening",
+      "patchTestRequired": true,
+      "safetyNote": "Use only a tiny pinch of kasturi turmeric to prevent yellow tinting, and never rub coarse rice particles hard on skin.",
+      "status": "todo",
+      "ageOffsetMs": 110000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "face",
+      "title": "Chilled Green Tea & Cucumber De-Puffing Morning Toner",
+      "channel": "Morning Skincare Reels",
+      "category": "Face & Skin",
+      "summary": "Refreshing antioxidant mist/compress made from steeped green tea and fresh cucumber juice to calm morning puffiness, tighten appearance of pores, and wake up tired skin.",
+      "sourceReelTag": "De-Puff Morning Hack",
+      "tags": ["green-tea", "cucumber", "de-puff", "oily-skin"],
+      "concerns": ["Morning puffiness", "Excess oil", "Tired-looking skin"],
+      "suitableFor": ["Oily skin", "Combination skin", "Normal skin"],
+      "avoidIf": ["Broken capillaries (avoid direct ice contact — use chilled cloth instead)"],
+      "ingredients": [
+        { "name": "Strong Brewed Green Tea (chilled)", "amount": "1/2 cup" },
+        { "name": "Fresh Cucumber Juice (strained)", "amount": "2 tbsp" }
+      ],
+      "steps": [
+        "Brew green tea, cool completely, and mix with freshly strained cucumber juice in a clean spray bottle.",
+        "Refrigerate for at least 30 minutes (make fresh every 3–4 days since it contains no preservatives).",
+        "Mist onto clean face or press gently with soaked cotton pads under eyes and cheeks for 3 minutes.",
+        "Follow immediately with moisturizer and SPF."
+      ],
+      "prepTimeMin": 8,
+      "applicationTimeMin": 5,
+      "frequency": "Daily or 4x per week",
+      "bestTime": "Morning after cleansing",
+      "patchTestRequired": true,
+      "safetyNote": "Keep refrigerated and discard after 4 days to avoid bacterial growth in preservative-free DIY toners.",
+      "status": "todo",
+      "ageOffsetMs": 100000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "face",
+      "title": "Pure Aloe Vera & Rosewater Calming Hydration Gel",
+      "channel": "Minimalist Skin Lab",
+      "category": "Face & Skin",
+      "summary": "Featherlight soothing gel blend for post-sun recovery, post-shave redness, or humid-weather hydration without clogging pores.",
+      "sourceReelTag": "Lightweight Hydration DIY",
+      "tags": ["aloe-vera", "rosewater", "post-sun", "oil-free"],
+      "concerns": ["Sun heat", "Mild redness", "Oily dehydration"],
+      "suitableFor": ["Oily skin", "Acne-prone skin", "Combination skin", "Normal skin"],
+      "avoidIf": ["Aloe latex sensitivity (soak fresh leaf cut-end 15 mins to drain yellow sap)"],
+      "ingredients": [
+        { "name": "Pure Clear Aloe Vera Gel (99%+ fragrance-free)", "amount": "2 tbsp" },
+        { "name": "Pure Steam-Distilled Rosewater", "amount": "1 tsp" }
+      ],
+      "steps": [
+        "If using a fresh aloe leaf, stand it upright for 15 minutes to drain the yellow aloin sap, then scoop only the clear inner gel.",
+        "Whisk aloe gel with steam-distilled rosewater until light and airy.",
+        "Apply a thin cooling layer onto clean skin as a 15-minute mask or lightweight night layer.",
+        "Follow with a basic ceramide moisturizer if skin feels dry."
+      ],
+      "prepTimeMin": 5,
+      "applicationTimeMin": 15,
+      "frequency": "3–5x per week",
+      "bestTime": "Evening or post-sun",
+      "patchTestRequired": true,
+      "safetyNote": "Always remove yellow sap from fresh aloe leaves as it can irritate facial skin.",
+      "status": "todo",
+      "ageOffsetMs": 90000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "face",
+      "title": "Besan (Gram Flour), Raw Milk & Honey Classic Ubtan",
+      "channel": "Heritage Skincare DIY",
+      "category": "Face & Skin",
+      "summary": "Time-tested gentle cleansing paste that lifts excess sebum and surface dullness while keeping skin soft via milk lipids and honey.",
+      "sourceReelTag": "Traditional Ubtan DIY",
+      "tags": ["besan", "ubtan", "tan-removal", "cleansing"],
+      "concerns": ["Sun tan", "Excess oil", "Dull complexion"],
+      "suitableFor": ["Normal skin", "Oily skin", "Combination skin"],
+      "avoidIf": ["Very dry/eczema-prone skin", "Dairy allergy (use rosewater instead)"],
+      "ingredients": [
+        { "name": "Fine Besan (Chickpea/Gram Flour)", "amount": "1 tbsp" },
+        { "name": "Cold Milk (or Rosewater for oily skin)", "amount": "1.5 tbsp" },
+        { "name": "Raw Honey", "amount": "1/2 tsp" }
+      ],
+      "steps": [
+        "Mix besan, cold milk (or rosewater), and honey into a lump-free yogurt consistency.",
+        "Apply smoothly across face and neck after cleansing.",
+        "Leave on for 10 minutes until semi-dry (do not let it dry rock-hard).",
+        "Dampen hands, massage very gently for 15 seconds, rinse with cool water, and moisturize."
+      ],
+      "prepTimeMin": 3,
+      "applicationTimeMin": 10,
+      "frequency": "1x per week",
+      "bestTime": "Evening",
+      "patchTestRequired": true,
+      "safetyNote": "Avoid adding raw lemon juice to face ubtans—citric acid can cause irritation and sun sensitivity.",
+      "status": "todo",
+      "ageOffsetMs": 80000
+    },
+    {
+      "mediaType": "remedy",
+      "remedyTarget": "face",
+      "title": "Kaolin Clay & Green Tea Pore-Refining T-Zone Mask",
+      "channel": "Clean Pore DIY",
+      "category": "Face & Skin",
+      "summary": "Mild white kaolin clay hydrated with brewed green tea draws out excess T-zone oil without the harsh dryness of heavy bentonite clay.",
+      "sourceReelTag": "T-Zone Pore Care",
+      "tags": ["kaolin-clay", "pores", "t-zone", "sebum"],
+      "concerns": ["Congested pores", "Oily T-zone", "Blackheads"],
+      "suitableFor": ["Oily skin", "Combination skin"],
+      "avoidIf": ["Very dry or peeling skin"],
+      "ingredients": [
+        { "name": "White Kaolin Cosmetic Clay", "amount": "1 tbsp" },
+        { "name": "Cooled Green Tea", "amount": "1.5 tbsp" },
+        { "name": "Pure Aloe Vera Gel", "amount": "1/2 tsp" }
+      ],
+      "steps": [
+        "Combine kaolin clay, green tea, and aloe gel in a non-metal bowl until creamy.",
+        "Apply specifically to oily areas (forehead, nose, chin) rather than dry cheeks.",
+        "Leave on for 8–10 minutes and rinse off while the clay is still slightly tacky—never wait until it cracks.",
+        "Apply a non-comedogenic hydrating moisturizer right away."
+      ],
+      "prepTimeMin": 4,
+      "applicationTimeMin": 10,
+      "frequency": "1x per week",
+      "bestTime": "Mid-week evening",
+      "patchTestRequired": true,
+      "safetyNote": "Rinsing before the clay completely dries prevents rebound oiliness and redness.",
+      "status": "todo",
+      "ageOffsetMs": 70000
+    }
+  ]
+}
